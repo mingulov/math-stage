@@ -44,10 +44,8 @@ construction time and \(O(n)\) words including workspace, with
 
 Section~\ref{sec:localnew} gives a second way to organize the new
 index. It reduces the search time to \(O(\log(k+1))\) for a window
-of \(k=r-l\) entries. Section~\ref{sec:alphabet} treats the distinct
-question of how many answers a single window can have as its price
-varies. Appendix~\ref{sec:ties} discusses ties and Appendix~\ref{sec:weighted}
-examines the effect of replacing lengths by sums of positive durations.
+of \(k=r-l\) entries. Both variants return one canonical interval:
+an all-ties enumeration problem is not needed for this result.
 
 \paragraph*{Model.}
 As in Jo and K\"oppl~\cite[Section~2]{extendedtwo}, one exact real occupies
@@ -68,7 +66,7 @@ about linear construction of a whole-array list. The second version
 gives that bound~\cite[Lemma~3]{extendedtwo}. Its Section~7 asks
 for linear space and logarithmic query time on arbitrary ranges.
 Theorem~\ref{thm:range} meets both targets. Theorem~\ref{thm:linear}
-also makes construction linear. For compressed windows see Section~\ref{sec:rlecomparison}. The questions allow nonnegative
+also makes construction linear. The questions allow nonnegative
 offsets and any shortest maximizer. We allow all real offsets and
 give an earliest-start rule. For example, on \((-1,-2,-3)\) at
 \(\alpha=-5/2\), the first two items earn \(3/2\) and \(1/2\) and

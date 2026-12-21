@@ -3,8 +3,7 @@
 \paragraph*{Scope of the evidence.}
 The Lean proofs and native comparisons below concern the original
 construction in Theorem~\ref{thm:range} and the one-block algorithm.
-The new tree construction, its two search variants, the alphabet
-analysis and the appendices have no such formal certificate.
+The new tree and its two search variants do not yet have a comparable end-to-end formal certificate.
 We reran the exact Python controls for the chronological and local
 searches during this revision. The following counts agree with the
 original runs. These are replays of the same programs. The reference
@@ -19,8 +18,19 @@ where lines meet, and open cells between them. A second panel compares
 A separate review examined the child exception rule, deferred clipping,
 the weighted paths and the cost of each recursive splice. The physical
 variant has its own record of 116,523 unit queries and 3,408 queries
-with nonadditive labels. These checks test finite instances. No native
-timing below compares the new constructors.
+with nonadditive labels. These checks test finite instances. No native timing below compares these constructors.
+The new C++ candidate-tree builder checks against independently enumerated
+cut certificates on 3,384 arrays (58,686,525 interior comparisons).
+Its two directional hull and tangent primitives were separately checked
+on 1,386,772 extremal queries and 85,394 cut certificates.
+The test-only point scans are absent from construction. A C++ implementation
+of the chronological search returned the canonical witness and signed numerator
+on 279,176 queries (1,148 arrays), matching the archived packed index. The
+small panel also uses literal interval enumeration. In the 4,096-item random
+control, the chronological layout retained 8,132,556 heap bytes and peaked
+at 8,957,024, compared with 179,248 and 314,160 for the packed baseline.
+Counts exclude the supplied input, stack and allocator overhead. These are
+implementation comparisons, not evidence for the asymptotic bounds.
 
 \paragraph*{Archived materials.}
 

@@ -1,4 +1,7 @@
 \documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 \usepackage[margin=26mm,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
 \usepackage{xcolor}
@@ -26,7 +29,7 @@
 \noindent\small\textbf{Version note.} The
 \href{https://doi.org/10.5281/zenodo.25244592}{archived preprint}
 and its \href{https://github.com/mingulov/math/tree/offset-segments-v1/research/offset-segments}{code and proofs}
-cover the packed index. The second construction and the alphabet results below are additions to this draft.
+cover the packed index. This revision adds the chronological construction and the window-sensitive query. Neither is part of the deposited result.
 \normalsize
 {\footnotesize\tableofcontents}
 \clearpage
@@ -34,11 +37,7 @@ cover the packed index. The second construction and the alphabet results below a
 \input{peel}
 \input{linear}
 \input{local}
-\input{alphabet}
 \input{methods}
-\appendix
-\input{ties}
-\input{extensions}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

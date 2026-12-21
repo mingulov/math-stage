@@ -14,10 +14,9 @@ For a nonempty window of k items in a static array of length n, the query return
 | Chronological merge tree, Sections 6–7 | O(n) | O(n) words | O(log(n+1)) |
 | Window-sensitive index, Section 8 | O(n) | O(n) words | O(log(k+1)) |
 
-Section 9 studies finite alphabets. Appendix A considers tied answers. Appendix B treats weighted durations and the arithmetic model. Appendix C surveys additional proposals whose full proofs are outside this manuscript.
-Section 9.1 gives a fixed real alphabet encoding including the input and accounts separately for construction memory. Appendix B.2 compares run-aligned and clipped windows with Jo and Köppl, version 2 of 15 December 2026. The faster window construction and binary run-count space bound still require full proof review.
+The [separate fixed-alphabet paper](../paper-alphabets/) concerns another question. The [earlier combined manuscript](https://github.com/mingulov/math-stage/blob/0f50badc8f56edc9b22ad32a33d7073f6da8921cec07d0682b9fd57f7b362648/research/offset-segments/paper-v2/OMSS-v2-draft.pdf) preserves the proposed counting/selection extension, weighted material and ancillary claims. They are not needed to use this draft.
 
-The original Lean statements have explicit primitive contracts. They do not cover the new constructions. Section 10 separates the older experiments from later finite tests. The linear construction, local search accounting, tie-handling rules and arithmetic simulation need independent review.
+The original Lean statements have explicit primitive contracts. They do not prove the new resource bounds. The [new native construction](../range/PEEL.md) builds the candidate tree and the full chronological query index; its measured allocation cost is substantially higher than the packed baseline. See the [executable controls](../v2/) for chronological and local searches and [formal project](../formal/) for verified statements.
 
 ## Build locally
 

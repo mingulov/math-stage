@@ -111,3 +111,18 @@ peel-tree-sanitize: build/peel-tree-san
 	build/peel-tree-san
 check: peel-tree-check
 sanitize: peel-tree-sanitize
+
+CHRONO = tests/chronological.cpp range/chronological.hpp range/peel_tree.hpp range/peel_geometry.hpp range/index.hpp range/packed_bits.hpp
+build/chronological: $(CHRONO) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/chronological-san: $(CHRONO) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+.PHONY: chronological-check chronological-sanitize
+chronological-check: build/chronological
+	build/chronological
+chronological-sanitize: build/chronological-san
+	build/chronological-san
+check: chronological-check
+sanitize: chronological-sanitize
+build/chrono-counts: bench/chrono_counts.cpp $(filter %.hpp,$(CHRONO)) | build
+	$(CXX) $(CXXFLAGS) $< -o $@

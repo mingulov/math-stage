@@ -62,3 +62,41 @@ arrays through length seven, adversarial combs and sizes around 32, 128 and
 2,048 (the first three top-level thresholds). The exhaustive certificate
 scan is test-only. This component constructs the candidates; it does not by
 itself provide a logarithmic-time query.
+
+## Whole chronological index (arbitrary queries)
+
+`chronological.hpp` implements the signed unit-duration index of Sections 6–7.
+Use `omss::chronological::Index x(row); auto a=x.query(l,r,{num,den});`.
+The argument and result contracts are those of [the archived index](NATIVE.md).
+There are no raw-array scans, diagnostic catalog copies, heap allocations or
+price preparation on the query path. Construction builds the peel tree, its
+chronological group hierarchy, destructive length tries and exception cascades.
+The two directional cascades sort by bounded vertex labels. The constructor
+discards temporary hull cells and incidence lists, as well as the candidate
+tree. Right-active slope comparisons implement shortest, then earliest, even
+at repeated augmented keys. A query uses a constant number of root searches
+and bounded descents. The proved construction schedule is linear; this
+version's query bound is logarithmic in n, not yet in window size k.
+
+Run `make chronological-check` and `make chronological-sanitize`.
+The literal oracle enumerates intervals from raw entries; an additional
+baseline is the independently constructed archived packed implementation.
+The small panel enumerates every ternary input through length six, all
+subwindows, every distinct-slope intersection and intervening cell. The
+larger cases test combs, flats, rational ties, type limits and thresholds
+for batched correction. Both endpoints and the exact signed numerator must
+match.
+
+For a reproducible work and memory comparison run `make build/chrono-counts`
+then `build/chrono-counts`. [The recorded table](../bench/chrono-counts.tsv)
+has 175 rows: seven sizes, five families, five window lengths, 64 queries per
+row. The program meters requested C++ heap bytes above each index's
+construction baseline, including temporary allocations, excluding process
+overhead, call stack and the supplied input. It rejects any heap allocation
+by either query. No comparison depends on CPU clocks or elapsed time.
+
+**Practical limit.** On 4,096 random items the new index retains 8,132,556
+heap bytes and peaks at 8,957,024; the archived index retains 179,248 and
+peaks at 314,160. The linear construction theorem is not a recommendation
+to replace the smaller packed implementation. The uncompressed per-node
+vectors in this reference implementation are expensive.
