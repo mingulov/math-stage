@@ -377,3 +377,6 @@ import FormalResearch
 #print axioms FormalResearch.Discrete.Offset.Search.Hybrid.attempt_then_fallback
 #print axioms FormalResearch.Discrete.Offset.Search.Hybrid.addons_counts
 #print axioms FormalResearch.Discrete.Offset.Search.Hybrid.account_addons
+
+#print axioms FormalResearch.Discrete.Offset.LocalLeader.peel_split
+#print axioms FormalResearch.Discrete.Offset.LocalLeader.nonpositive_singleton
