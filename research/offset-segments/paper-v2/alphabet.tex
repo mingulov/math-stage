@@ -87,8 +87,8 @@ Arrange the blocks by strictly decreasing mean. Prepend a run of
 means an interval missing this run loses to the run alone. An interval
 meeting the run improves by including it all. Within one block the
 prefix scores lie on or below the chord between its boundary scores
-because successive increments are nondecreasing. The boundary scores
-are distinct, so the unique optimum takes every positive-gain block
+because successive increments are nondecreasing. The boundary scores increase strictly through the positive-gain blocks
+and decrease strictly thereafter. The unique optimum takes every positive-gain block
 and stops before the next one. This produces \(\Omega_\Sigma(L^d)\)
 incompatible prices at cost \(O_\Sigma(L^{d+1})\) letters. Choose
 \(L\) a sufficiently small constant times \(n^{1/(d+1)}\), rounded
@@ -111,6 +111,8 @@ obtained by sweeping the two ordered lists of changes, then the
 competing lines can be merged by length and scanned for the upper
 hull. A standard fractional cascade over this explicit hierarchy
 gives \(O(\lgp)\) query time with linear construction and space.
+
+\input{succinct}
 
 \subsection{Finite and growing alphabets}
 

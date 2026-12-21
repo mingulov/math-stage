@@ -1,0 +1,60 @@
+\subsection{Run-length queries in the December revision}\label{sec:rlecomparison}
+
+We compare with the 15 December 2026 version of Jo and
+K\"oppl~\cite{extendedtwo}. Let \(N\) be the expanded length, \(z\) the
+number of maximal runs and \(k\) the number of consecutive whole runs
+in an aligned window. All logarithms in the following table have
+arguments increased by one. The proposed rows summarize separate
+constructions whose full proofs are outside this paper.
+
+\begin{center}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llll@{}}
+\toprule
+Query and source & Build & Words & Query time\\
+\midrule
+Whole, positive, Theorem 25 & \(O(z\log z)\) & \(O(z)\) & \(O(\log z)\)\\
+Whole, nonempty, Lemma 28 & \(O(z\log z)\) & \(O(z)\) & \(O(\log z)\)\\
+Suffix, Corollary 29 & \(O(z\log^2 z)\) & \(O(z)\) & \(O(\log^2 z)\)\\
+Window, Corollary 30 & \(O(\tau z\log z)\) & \(O(\tau z)\) & \(O(\tau z^{1/\tau}\log z)\)\\
+Proposed, aligned window & \(O(z\log z)\) & \(O(z)\) & \(O(\log k)\)\\
+Proposed, expanded window & \(O(z\log z)\) & \(O(z)\) & \(O(\log z)\)\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Here \(1\le\tau\le\lceil\log_2 z\rceil\) for \(z\ge2\).
+The comparison for arbitrary windows is with Corollary~30.
+The proposed index needs the two endpoint runs and a way to combine
+the complete interior runs with the two clipped portions. The
+positive whole-word construction problem in Section~7 of
+\cite{extendedtwo} asks a different question about Theorem~25.
+The window bounds above still pay a logarithmic construction factor.
+
+\paragraph*{Recovering an expanded answer.}
+For the unrestricted nonempty optimum on complete runs, retain
+a maximum single-letter candidate as well as a positive winner.
+If a positive interval ends inside a run, a positive adjusted rate
+forces it to extend to the available boundary. A negative rate
+would allow trimming, and a zero rate would allow shortening.
+The same reasoning applies to its start. When no positive score
+exists, a single highest-scoring letter wins, even inside a long run.
+For instance a run of five zeros at price one has best nonempty
+score \(-1\) and earliest length-one witness, whereas the positive
+oracle returns the empty interval. For anchored optima, the anchored
+end is fixed and only the free end can be extended or trimmed.
+If an anchored optimum ends inside the first run, compare the
+one-letter and whole available run candidates. Locate both boundary
+runs by predecessor search and combine the at most three summaries
+in order. A window in one run is handled directly. Expanded coordinates
+and exact arithmetic must fit the assumed cells.
+
+\paragraph*{Space in bits at a prescribed run count.}
+A further binary encoding proposal fixes \(N,z\) and sets
+\(m=\min(z,N-z+1)\). It targets \(O(\log(m+1))\) query time and
+\(\Theta(1+\log_2\binom{N-1}{z-1})\) retained bits. The information
+lower bound for score queries follows by choosing the starting bit
+and the \(z-1\) change positions, then reading every singleton at
+price zero. The matching upper bound requires a separate compressed
+index, especially when almost every position starts a run.
+The headers in the supplementary code retain diagnostic fields.
+They cannot be used to infer this bit bound from process memory.

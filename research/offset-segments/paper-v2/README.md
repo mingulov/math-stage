@@ -15,6 +15,7 @@ For a nonempty window of k items in a static array of length n, the query return
 | Window-sensitive index, Section 8 | O(n) | O(n) words | O(log(k+1)) |
 
 Section 9 studies finite alphabets. Appendix A considers tied answers. Appendix B treats weighted durations and the arithmetic model. Appendix C surveys additional proposals whose full proofs are outside this manuscript.
+Section 9.1 gives a fixed real alphabet encoding including the input and accounts separately for construction memory. Appendix B.2 compares run-aligned and clipped windows with Jo and Köppl, version 2 of 15 December 2026. The faster window construction and binary run-count space bound still require full proof review.
 
 The original Lean statements have explicit primitive contracts. They do not cover the new constructions. Section 10 separates the older experiments from later finite tests. The linear construction, local search accounting, tie-handling rules and arithmetic simulation need independent review.
 
