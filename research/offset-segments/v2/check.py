@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 CONTROLS = ("linear_peel", "linear_range", "local_range", "linear_ties",
             "linear_select", "guard_tree", "slab_peel", "weighted_ties",
-            "radix_range", "offset_cover", "omss_check")
+            "radix_range", "offset_cover", "omss_check", "epoch_gate")
 
 
 def run(*args):

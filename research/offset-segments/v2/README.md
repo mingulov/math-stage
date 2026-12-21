@@ -11,7 +11,7 @@ From the offset-segments directory run `python3 v2/check.py` with Python 3.10+ a
 | Sections 6–8 | `linear_range.py`, `range_hulls.py`, `local_range.py` | Build and test the chronological and physical indexes against independent scans |
 | Tied winners | `tie_payload.py`, `linear_ties.py`, `linear_select.py`, `weighted_ties.py` | Check equality, counting, selection and weighted cases |
 | Alternative queries | `offset_cover.py`, `radix_range.py`, `peel_pools.py` | Finite checks and a separate exploratory counting script |
-| Weighted and run-length inputs | [C++ headers and six drivers](weighted/) | Test positive weighted queries, laminar lookup, epochs, jumps, combined indexing and a run-length hybrid |
+| Weighted and run-length inputs | [C++ headers and six drivers](weighted/) and [prefix correction proof and exact oracle](weighted/EPOCHS.md) | Test positive weighted queries, laminar lookup, epochs, jumps, combined indexing and a run-length hybrid |
 | Fixed-block contest solvers | [Four C++ variants](contest/) | Compare with the existing judge-format harness, literal oracle and editorial implementation |
 
 The Python checks deliberately include scans, assertions, exact fractions and operation counters. The C++ checks use bounded inputs and retain diagnostic state. Neither constitutes an end-to-end implementation of the new RAM bounds. The original C++ index remains the baseline for arbitrary windows. Keep zero and negative optima, the shortest-length rule and the earliest-start rule in any replacement.
