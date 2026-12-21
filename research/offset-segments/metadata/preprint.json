@@ -1,0 +1,41 @@
+{
+  "title": "Linear-Space Range Maximum-Sum Segment Queries with Offsets",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>A static range index for nonempty maximum-sum segments under a uniform offset. The proposed construction uses O(n) words and O(n log(n+1)) time. It returns an exact score and a canonical witness in O(log(n+1)) worst-case time under an exact-real and integer-word RAM model. The linear whole-array bound follows independently from earlier constrained Minkowski sum results. Lean verifies the score, canonical witness, aligned array capacity, and explicit construction, peak workspace and worst-case query bounds in a charged model with stated primitive contracts. The packed C++ range index and two independent Jo–Köppl-style variants trade build time, query time and memory across workloads; the experiment on the 2025 Korean Olympiad in Informatics (KOI) task measures only whole-array integer scores. An opt-in adaptive alternative uses a checked aggregate cover budget to guard explicit catalogs. This is a research preprint with substantial generative AI assistance (OpenAI's GPT-6.3 Astra), described in the methods section.</p>",
+  "creators": [
+    {
+      "name": "Mingulov, Denis",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-7509-2685"
+    }
+  ],
+  "keywords": [
+    "range queries",
+    "maximum-sum segment",
+    "fractional cascading",
+    "Cartesian tree",
+    "Lean"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.CPM.2024.26",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.SWAT.2026.23",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.48550/arXiv.2607.18739",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-009-9178-y",
+      "relation": "references"
+    }
+  ]
+}

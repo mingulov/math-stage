@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "Cite this preprint and record the commit of the accompanying software you used."
+title: "Offset segments: proofs, reference index and whole-array solvers"
+type: software
+authors:
+  - family-names: Mingulov
+    given-names: Denis
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-7509-2685"
+repository-code: "https://github.com/mingulov/math"
+doi: "10.5281/zenodo.25244592"
+version: "offset-segments-v1"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25244591"
+    description: "Concept DOI: all versions of the Zenodo record"
+  - type: doi
+    value: "10.5281/zenodo.25244592"
+    description: "Version DOI: offset-segments-v1"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - maximum-sum segment
+  - fractional cascading
+  - exact arithmetic
+  - Lean
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Linear-Space Range Maximum-Sum Segment Queries with Offsets"
+  authors:
+    - family-names: Mingulov
+      given-names: Denis
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0006-7509-2685"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25244592"
+  publisher:
+    name: Zenodo
+  repository-code: "https://github.com/mingulov/math"
+  notes: "Research preprint. Source directory: research/offset-segments/paper."

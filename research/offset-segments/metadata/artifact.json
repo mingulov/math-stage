@@ -1,0 +1,38 @@
+{
+  "title": "Research artifact: Linear-Space Range Maximum-Sum Segment Queries with Offsets",
+  "resource_type": "Software",
+  "creators": [
+    {
+      "name": "Mingulov, Denis",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-7509-2685"
+    }
+  ],
+  "description": "Source package for the offset-segments preprint. Includes the paper, Lean 4 proofs of exact range answers and charged resource bounds, primitive contracts and axiom checks, exact Python range model, native C++ range index and paired comparisons against tight explicit catalogs, independent Jo–Köppl/Sakai-style range variants and an unindexed scan, opt-in guarded hybrid with a formal aggregate bound and benchmark controls, independent integer solvers and editorial baseline, differential tests and benchmark records. No judge submissions or third-party test data are included. Software, proofs, test harnesses and scientific writing used substantial generative AI assistance from OpenAI's GPT-6.3 Astra. The native index is a subsequent implementation, not verified by Lean. See the paper and the native index notes for the respective scopes of proofs and experiments.",
+  "keywords": [
+    "range queries",
+    "maximum-sum segment",
+    "fractional cascading",
+    "Cartesian tree",
+    "Lean",
+    "reproducibility"
+  ],
+  "language": "English",
+  "access": "Open",
+  "licenses": [
+    {
+      "id": "Apache-2.0",
+      "scope": "Code, Lean modules, configuration and build/test scripts."
+    },
+    {
+      "id": "CC-BY-4.0",
+      "scope": "Manuscript, explanatory material and original benchmark reports, including measurements."
+    }
+  ],
+  "related_works": [
+    {
+      "relation": "Is part of",
+      "identifier": "https://github.com/mingulov/math"
+    }
+  ]
+}

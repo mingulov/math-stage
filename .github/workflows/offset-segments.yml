@@ -1,0 +1,76 @@
+name: Offset segments
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research/offset-segments/formal/**"
+      - "research/offset-segments/contest/**"
+      - "research/offset-segments/tests/**"
+      - "research/offset-segments/range/**"
+      - "research/offset-segments/bench/**"
+      - "research/offset-segments/Makefile"
+      - ".github/workflows/offset-segments.yml"
+  pull_request:
+    paths:
+      - "research/offset-segments/formal/**"
+      - "research/offset-segments/contest/**"
+      - "research/offset-segments/tests/**"
+      - "research/offset-segments/range/**"
+      - "research/offset-segments/bench/**"
+      - "research/offset-segments/Makefile"
+      - ".github/workflows/offset-segments.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: "2"
+    defaults:
+      run:
+        working-directory: research/offset-segments/formal
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: research/offset-segments
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: research/offset-segments/formal
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+      - name: Fetch only the transitive imports
+        run: lake exe cache get Mathlib.Data.Real.Basic Mathlib.Algebra.Order.Field.Basic Mathlib.Tactic.Linarith
+      - name: Check revisions, build and audit
+        run: |
+          python3 scripts/check_imports.py
+          python3 scripts/check_pins.py
+          lake build
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+          lake env lean FormalResearch/Audit.lean
+          lake env lean scripts/AxiomCheck.lean
+      - name: Fresh kernel replay
+        run: lake env leanchecker --fresh FormalResearch
+
+  differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/offset-segments
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: research/offset-segments
+      - run: make check
+      - run: make sanitize
+      - run: python3 bench/report.py --check

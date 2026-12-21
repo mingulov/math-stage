@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the specific result or paper when available; otherwise cite this repository."
+title: "math: Mathematical research, algorithms, and machine-verified proofs"
+type: software
+authors:
+  - family-names: Mingulov
+    given-names: Denis
+    orcid: "https://orcid.org/0009-0006-7509-2685"
+repository-code: "https://github.com/mingulov/math"
+url: "https://github.com/mingulov/math"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+abstract: "A collection of independent mathematical research, algorithms, informal proofs, and machine-verified formalizations."
+keywords:
+  - mathematics
+  - algorithms
+  - formal verification
+  - Lean

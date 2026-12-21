@@ -1,0 +1,4909 @@
+{
+  "url": "https://assets.koi.or.kr/koi/2025/2/tests/seqquery.zip",
+  "archive_sha256": "4d562f81dab3349e0f2af7649899153bdf097fff34e475cdf6c707397052c670",
+  "archive_bytes": 1357333423,
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "affinity": [
+    2
+  ],
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "interpreter": "CPython 3.12.16",
+  "source_sha256": {
+    "editorial.cpp": "440219aa930aebe295b22d6a0a2825f62cab99d379ef626310d4c99c35a26f81",
+    "solve.cpp": "68a4d06c59aee6fca69c38320d1f78e2a302e4f385fee0b18023187b10446a69",
+    "solve.py": "94114b6e1ea188e9eb6fdae9ad20e7bcf84c093d6c48b336b25a62637650a729"
+  },
+  "cases": {
+    "01": {
+      "N": 6,
+      "Q": 15,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.99,
+            "cpu_ms": 1.62,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.7,
+            "cpu_ms": 1.58,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 11.36,
+            "cpu_ms": 11.21,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "02": {
+      "N": 10,
+      "Q": 15,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.1,
+            "cpu_ms": 1.0,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.14,
+            "cpu_ms": 1.04,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.59,
+            "cpu_ms": 10.47,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "03": {
+      "N": 1,
+      "Q": 1,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.13,
+            "cpu_ms": 1.03,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 0.98,
+            "cpu_ms": 0.9,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.29,
+            "cpu_ms": 10.18,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "04": {
+      "N": 3,
+      "Q": 2,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.02,
+            "cpu_ms": 0.93,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 0.95,
+            "cpu_ms": 0.87,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.8,
+            "cpu_ms": 9.71,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "05": {
+      "N": 298,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.06,
+            "cpu_ms": 0.94,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.02,
+            "cpu_ms": 0.92,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.66,
+            "cpu_ms": 10.55,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "06": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.06,
+            "cpu_ms": 0.97,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.03,
+            "cpu_ms": 0.95,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.08,
+            "cpu_ms": 9.98,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "07": {
+      "N": 298,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.01,
+            "cpu_ms": 0.92,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 0.96,
+            "cpu_ms": 0.88,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.8,
+            "cpu_ms": 10.7,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "08": {
+      "N": 297,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.08,
+            "cpu_ms": 0.98,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.07,
+            "cpu_ms": 0.97,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.63,
+            "cpu_ms": 10.52,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "09": {
+      "N": 299,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.01,
+            "cpu_ms": 0.9,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 0.93,
+            "cpu_ms": 0.85,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.26,
+            "cpu_ms": 10.16,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "10": {
+      "N": 298,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 0.96,
+            "cpu_ms": 0.88,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 0.93,
+            "cpu_ms": 0.85,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.73,
+            "cpu_ms": 9.64,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "11": {
+      "N": 298,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.0,
+            "cpu_ms": 0.91,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.02,
+            "cpu_ms": 0.93,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.03,
+            "cpu_ms": 8.93,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "12": {
+      "N": 299,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.01,
+            "cpu_ms": 0.9,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 0.93,
+            "cpu_ms": 0.85,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.21,
+            "cpu_ms": 9.1,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "13": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.02,
+            "cpu_ms": 0.91,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.24,
+            "cpu_ms": 0.95,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.88,
+            "cpu_ms": 9.77,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "14": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.03,
+            "cpu_ms": 0.93,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.06,
+            "cpu_ms": 0.96,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.7,
+            "cpu_ms": 9.6,
+            "rss_kib": 14208
+          }
+        ]
+      }
+    },
+    "15": {
+      "N": 297,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 26.89,
+            "cpu_ms": 26.32,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 26.43,
+            "cpu_ms": 26.24,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 279.76,
+            "cpu_ms": 277.76,
+            "rss_kib": 69104
+          }
+        ]
+      }
+    },
+    "16": {
+      "N": 299,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.69,
+            "cpu_ms": 31.45,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 31.97,
+            "cpu_ms": 31.7,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 295.07,
+            "cpu_ms": 294.51,
+            "rss_kib": 69108
+          }
+        ]
+      }
+    },
+    "17": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 28.21,
+            "cpu_ms": 28.01,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 35.99,
+            "cpu_ms": 35.69,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 281.55,
+            "cpu_ms": 280.81,
+            "rss_kib": 69108
+          }
+        ]
+      }
+    },
+    "18": {
+      "N": 296,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 26.1,
+            "cpu_ms": 25.88,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 28.05,
+            "cpu_ms": 27.84,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 259.96,
+            "cpu_ms": 259.43,
+            "rss_kib": 69100
+          }
+        ]
+      }
+    },
+    "19": {
+      "N": 298,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 22.23,
+            "cpu_ms": 22.0,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 23.38,
+            "cpu_ms": 23.18,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 256.63,
+            "cpu_ms": 256.11,
+            "rss_kib": 69108
+          }
+        ]
+      }
+    },
+    "20": {
+      "N": 299,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 40.6,
+            "cpu_ms": 39.96,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 38.43,
+            "cpu_ms": 38.18,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 349.01,
+            "cpu_ms": 345.47,
+            "rss_kib": 71060
+          }
+        ]
+      }
+    },
+    "21": {
+      "N": 297,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.94,
+            "cpu_ms": 31.54,
+            "rss_kib": 14208
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 33.16,
+            "cpu_ms": 32.93,
+            "rss_kib": 14208
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 296.93,
+            "cpu_ms": 296.39,
+            "rss_kib": 71164
+          }
+        ]
+      }
+    },
+    "22": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 33.5,
+            "cpu_ms": 33.28,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 38.26,
+            "cpu_ms": 37.99,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 293.46,
+            "cpu_ms": 292.81,
+            "rss_kib": 71068
+          }
+        ]
+      }
+    },
+    "23": {
+      "N": 296,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.9,
+            "cpu_ms": 30.52,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 37.81,
+            "cpu_ms": 37.5,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 320.05,
+            "cpu_ms": 319.37,
+            "rss_kib": 72336
+          }
+        ]
+      }
+    },
+    "24": {
+      "N": 297,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 27.6,
+            "cpu_ms": 27.0,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 36.71,
+            "cpu_ms": 33.68,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 280.96,
+            "cpu_ms": 280.41,
+            "rss_kib": 72340
+          }
+        ]
+      }
+    },
+    "25": {
+      "N": 9999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 33.85,
+            "cpu_ms": 33.55,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 34.65,
+            "cpu_ms": 34.38,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 303.8,
+            "cpu_ms": 303.22,
+            "rss_kib": 69968
+          }
+        ]
+      }
+    },
+    "26": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.52,
+            "cpu_ms": 30.3,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 33.96,
+            "cpu_ms": 33.66,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 280.61,
+            "cpu_ms": 280.09,
+            "rss_kib": 69964
+          }
+        ]
+      }
+    },
+    "27": {
+      "N": 9997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.57,
+            "cpu_ms": 30.35,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 32.36,
+            "cpu_ms": 32.01,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 278.21,
+            "cpu_ms": 277.68,
+            "rss_kib": 69968
+          }
+        ]
+      }
+    },
+    "28": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.0,
+            "cpu_ms": 29.54,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.33,
+            "cpu_ms": 29.11,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 298.48,
+            "cpu_ms": 297.98,
+            "rss_kib": 69972
+          }
+        ]
+      }
+    },
+    "29": {
+      "N": 9998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 25.73,
+            "cpu_ms": 25.49,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 24.57,
+            "cpu_ms": 24.31,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 300.03,
+            "cpu_ms": 296.93,
+            "rss_kib": 69672
+          }
+        ]
+      }
+    },
+    "30": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 32.03,
+            "cpu_ms": 31.46,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 33.73,
+            "cpu_ms": 33.54,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 314.46,
+            "cpu_ms": 313.7,
+            "rss_kib": 71896
+          }
+        ]
+      }
+    },
+    "31": {
+      "N": 9997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 34.58,
+            "cpu_ms": 34.34,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 35.66,
+            "cpu_ms": 35.24,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 290.34,
+            "cpu_ms": 289.58,
+            "rss_kib": 71940
+          }
+        ]
+      }
+    },
+    "32": {
+      "N": 9999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 33.87,
+            "cpu_ms": 33.5,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 40.3,
+            "cpu_ms": 40.03,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 312.87,
+            "cpu_ms": 312.21,
+            "rss_kib": 71892
+          }
+        ]
+      }
+    },
+    "33": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.65,
+            "cpu_ms": 30.44,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 34.08,
+            "cpu_ms": 33.88,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 284.3,
+            "cpu_ms": 283.83,
+            "rss_kib": 73028
+          }
+        ]
+      }
+    },
+    "34": {
+      "N": 9999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.8,
+            "cpu_ms": 30.37,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 30.13,
+            "cpu_ms": 29.88,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 271.74,
+            "cpu_ms": 271.12,
+            "rss_kib": 72912
+          }
+        ]
+      }
+    },
+    "35": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 38.67,
+            "cpu_ms": 38.44,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 48.96,
+            "cpu_ms": 48.57,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 338.1,
+            "cpu_ms": 337.57,
+            "rss_kib": 76912
+          }
+        ]
+      }
+    },
+    "36": {
+      "N": 124996,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 37.51,
+            "cpu_ms": 37.3,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 48.13,
+            "cpu_ms": 47.95,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 350.29,
+            "cpu_ms": 349.78,
+            "rss_kib": 76844
+          }
+        ]
+      }
+    },
+    "37": {
+      "N": 124997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 40.2,
+            "cpu_ms": 39.97,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 50.7,
+            "cpu_ms": 50.49,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 380.61,
+            "cpu_ms": 380.14,
+            "rss_kib": 77084
+          }
+        ]
+      }
+    },
+    "38": {
+      "N": 124997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 32.47,
+            "cpu_ms": 32.27,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 54.9,
+            "cpu_ms": 54.15,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 363.39,
+            "cpu_ms": 362.68,
+            "rss_kib": 76624
+          }
+        ]
+      }
+    },
+    "39": {
+      "N": 124999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 25.77,
+            "cpu_ms": 25.48,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 41.24,
+            "cpu_ms": 40.95,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 334.91,
+            "cpu_ms": 334.21,
+            "rss_kib": 78704
+          }
+        ]
+      }
+    },
+    "40": {
+      "N": 124998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 49.86,
+            "cpu_ms": 49.55,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 59.57,
+            "cpu_ms": 59.03,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 378.21,
+            "cpu_ms": 377.69,
+            "rss_kib": 80808
+          }
+        ]
+      }
+    },
+    "41": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 42.61,
+            "cpu_ms": 42.33,
+            "rss_kib": 14464
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 50.29,
+            "cpu_ms": 50.06,
+            "rss_kib": 14464
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 421.28,
+            "cpu_ms": 417.4,
+            "rss_kib": 80912
+          }
+        ]
+      }
+    },
+    "42": {
+      "N": 124996,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 45.43,
+            "cpu_ms": 45.17,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 57.14,
+            "cpu_ms": 56.9,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 368.98,
+            "cpu_ms": 368.46,
+            "rss_kib": 80896
+          }
+        ]
+      }
+    },
+    "43": {
+      "N": 124999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 36.81,
+            "cpu_ms": 36.59,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 62.35,
+            "cpu_ms": 61.98,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 357.55,
+            "cpu_ms": 356.93,
+            "rss_kib": 81908
+          }
+        ]
+      }
+    },
+    "44": {
+      "N": 124997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.0,
+            "cpu_ms": 30.72,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 45.39,
+            "cpu_ms": 45.15,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 321.92,
+            "cpu_ms": 321.4,
+            "rss_kib": 81872
+          }
+        ]
+      }
+    },
+    "45": {
+      "N": 249999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 42.7,
+            "cpu_ms": 42.33,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 67.41,
+            "cpu_ms": 67.2,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 463.45,
+            "cpu_ms": 459.7,
+            "rss_kib": 83836
+          }
+        ]
+      }
+    },
+    "46": {
+      "N": 249997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 44.14,
+            "cpu_ms": 43.91,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 66.09,
+            "cpu_ms": 65.71,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 450.46,
+            "cpu_ms": 449.47,
+            "rss_kib": 83688
+          }
+        ]
+      }
+    },
+    "47": {
+      "N": 249997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 40.67,
+            "cpu_ms": 40.45,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 66.23,
+            "cpu_ms": 65.98,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 404.53,
+            "cpu_ms": 403.72,
+            "rss_kib": 83676
+          }
+        ]
+      }
+    },
+    "48": {
+      "N": 249997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 40.55,
+            "cpu_ms": 39.97,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 65.59,
+            "cpu_ms": 65.4,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 462.42,
+            "cpu_ms": 459.07,
+            "rss_kib": 83624
+          }
+        ]
+      }
+    },
+    "49": {
+      "N": 249999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 32.49,
+            "cpu_ms": 32.23,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 54.06,
+            "cpu_ms": 53.82,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 425.17,
+            "cpu_ms": 424.17,
+            "rss_kib": 87468
+          }
+        ]
+      }
+    },
+    "50": {
+      "N": 249999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 44.95,
+            "cpu_ms": 44.58,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 71.59,
+            "cpu_ms": 71.35,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 467.54,
+            "cpu_ms": 466.79,
+            "rss_kib": 91140
+          }
+        ]
+      }
+    },
+    "51": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 43.52,
+            "cpu_ms": 43.28,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 67.94,
+            "cpu_ms": 67.7,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 504.27,
+            "cpu_ms": 501.33,
+            "rss_kib": 91156
+          }
+        ]
+      }
+    },
+    "52": {
+      "N": 249999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 47.89,
+            "cpu_ms": 47.63,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 69.41,
+            "cpu_ms": 69.19,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 486.86,
+            "cpu_ms": 486.13,
+            "rss_kib": 91152
+          }
+        ]
+      }
+    },
+    "53": {
+      "N": 249998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 41.86,
+            "cpu_ms": 41.54,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 78.84,
+            "cpu_ms": 78.48,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 442.88,
+            "cpu_ms": 442.15,
+            "rss_kib": 93272
+          }
+        ]
+      }
+    },
+    "54": {
+      "N": 249997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 35.92,
+            "cpu_ms": 35.46,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 61.69,
+            "cpu_ms": 61.45,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 405.77,
+            "cpu_ms": 402.52,
+            "rss_kib": 93764
+          }
+        ]
+      }
+    },
+    "55": {
+      "N": 499997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 55.65,
+            "cpu_ms": 55.4,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 107.98,
+            "cpu_ms": 107.64,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 585.33,
+            "cpu_ms": 584.37,
+            "rss_kib": 106344
+          }
+        ]
+      }
+    },
+    "56": {
+      "N": 499999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 50.66,
+            "cpu_ms": 50.44,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 101.84,
+            "cpu_ms": 101.58,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 579.97,
+            "cpu_ms": 579.36,
+            "rss_kib": 106340
+          }
+        ]
+      }
+    },
+    "57": {
+      "N": 499999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 54.87,
+            "cpu_ms": 54.59,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 101.21,
+            "cpu_ms": 100.96,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 584.59,
+            "cpu_ms": 581.72,
+            "rss_kib": 106404
+          }
+        ]
+      }
+    },
+    "58": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 51.04,
+            "cpu_ms": 50.75,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 97.12,
+            "cpu_ms": 96.85,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 661.09,
+            "cpu_ms": 660.45,
+            "rss_kib": 114156
+          }
+        ]
+      }
+    },
+    "59": {
+      "N": 499999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 41.04,
+            "cpu_ms": 40.38,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 98.86,
+            "cpu_ms": 98.55,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 648.76,
+            "cpu_ms": 645.25,
+            "rss_kib": 114152
+          }
+        ]
+      }
+    },
+    "60": {
+      "N": 499998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 52.8,
+            "cpu_ms": 52.59,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 111.67,
+            "cpu_ms": 111.42,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 667.79,
+            "cpu_ms": 666.75,
+            "rss_kib": 110160
+          }
+        ]
+      }
+    },
+    "61": {
+      "N": 499999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 62.29,
+            "cpu_ms": 62.02,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 112.07,
+            "cpu_ms": 111.82,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 694.27,
+            "cpu_ms": 690.97,
+            "rss_kib": 109928
+          }
+        ]
+      }
+    },
+    "62": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 52.2,
+            "cpu_ms": 51.95,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 112.03,
+            "cpu_ms": 111.73,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 642.93,
+            "cpu_ms": 642.16,
+            "rss_kib": 110312
+          }
+        ]
+      }
+    },
+    "63": {
+      "N": 499999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 119.26,
+            "cpu_ms": 113.86,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 103.73,
+            "cpu_ms": 103.29,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 664.34,
+            "cpu_ms": 663.8,
+            "rss_kib": 114284
+          }
+        ]
+      }
+    },
+    "64": {
+      "N": 499999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 47.9,
+            "cpu_ms": 47.64,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 97.7,
+            "cpu_ms": 97.39,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 572.98,
+            "cpu_ms": 571.75,
+            "rss_kib": 114152
+          }
+        ]
+      }
+    },
+    "65": {
+      "N": 999998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 69.85,
+            "cpu_ms": 69.51,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 178.84,
+            "cpu_ms": 178.57,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 887.09,
+            "cpu_ms": 884.1,
+            "rss_kib": 205588
+          }
+        ]
+      }
+    },
+    "66": {
+      "N": 999997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 68.82,
+            "cpu_ms": 68.56,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 185.68,
+            "cpu_ms": 185.4,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 823.45,
+            "cpu_ms": 822.66,
+            "rss_kib": 205460
+          }
+        ]
+      }
+    },
+    "67": {
+      "N": 999999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 75.05,
+            "cpu_ms": 74.76,
+            "rss_kib": 21120
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 177.77,
+            "cpu_ms": 177.5,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 996.5,
+            "cpu_ms": 990.94,
+            "rss_kib": 205460
+          }
+        ]
+      }
+    },
+    "68": {
+      "N": 999999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 72.57,
+            "cpu_ms": 72.33,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 179.86,
+            "cpu_ms": 179.49,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 904.07,
+            "cpu_ms": 903.0,
+            "rss_kib": 221208
+          }
+        ]
+      }
+    },
+    "69": {
+      "N": 999997,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 65.21,
+            "cpu_ms": 64.96,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 181.17,
+            "cpu_ms": 180.89,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 973.16,
+            "cpu_ms": 972.04,
+            "rss_kib": 221208
+          }
+        ]
+      }
+    },
+    "70": {
+      "N": 999998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 94.29,
+            "cpu_ms": 93.98,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 187.74,
+            "cpu_ms": 187.32,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1137.04,
+            "cpu_ms": 1133.22,
+            "rss_kib": 212888
+          }
+        ]
+      }
+    },
+    "71": {
+      "N": 999996,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 92.47,
+            "cpu_ms": 92.18,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 201.11,
+            "cpu_ms": 200.82,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 988.43,
+            "cpu_ms": 984.97,
+            "rss_kib": 213396
+          }
+        ]
+      }
+    },
+    "72": {
+      "N": 999996,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 92.28,
+            "cpu_ms": 92.0,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 195.85,
+            "cpu_ms": 195.51,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1009.01,
+            "cpu_ms": 1008.13,
+            "rss_kib": 213144
+          }
+        ]
+      }
+    },
+    "73": {
+      "N": 999999,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 81.92,
+            "cpu_ms": 81.63,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 229.24,
+            "cpu_ms": 222.72,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1028.5,
+            "cpu_ms": 1027.48,
+            "rss_kib": 221292
+          }
+        ]
+      }
+    },
+    "74": {
+      "N": 999998,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 72.77,
+            "cpu_ms": 72.3,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 202.64,
+            "cpu_ms": 202.28,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1062.83,
+            "cpu_ms": 1058.28,
+            "rss_kib": 221292
+          }
+        ]
+      }
+    },
+    "75": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.53,
+            "cpu_ms": 1.34,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.49,
+            "cpu_ms": 1.34,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 11.99,
+            "cpu_ms": 11.75,
+            "rss_kib": 14592
+          }
+        ]
+      }
+    },
+    "76": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 28.73,
+            "cpu_ms": 28.46,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 30.97,
+            "cpu_ms": 30.65,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 281.2,
+            "cpu_ms": 280.81,
+            "rss_kib": 69100
+          }
+        ]
+      }
+    },
+    "77": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 22.22,
+            "cpu_ms": 22.0,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 26.41,
+            "cpu_ms": 26.12,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 329.78,
+            "cpu_ms": 329.36,
+            "rss_kib": 69928
+          }
+        ]
+      }
+    },
+    "78": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 29.35,
+            "cpu_ms": 29.08,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 36.41,
+            "cpu_ms": 36.18,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 379.42,
+            "cpu_ms": 378.89,
+            "rss_kib": 76904
+          }
+        ]
+      }
+    },
+    "79": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 39.78,
+            "cpu_ms": 39.2,
+            "rss_kib": 14592
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 38.41,
+            "cpu_ms": 38.17,
+            "rss_kib": 14592
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 478.32,
+            "cpu_ms": 477.8,
+            "rss_kib": 84724
+          }
+        ]
+      }
+    },
+    "80": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 32.81,
+            "cpu_ms": 32.55,
+            "rss_kib": 14720
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 63.71,
+            "cpu_ms": 63.4,
+            "rss_kib": 14720
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 604.03,
+            "cpu_ms": 603.49,
+            "rss_kib": 100524
+          }
+        ]
+      }
+    },
+    "81": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 41.87,
+            "cpu_ms": 41.5,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 41.35,
+            "cpu_ms": 41.07,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 41.08,
+            "cpu_ms": 40.69,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 41.41,
+            "cpu_ms": 41.18,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 40.34,
+            "cpu_ms": 40.1,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 65.78,
+            "cpu_ms": 65.35,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 66.21,
+            "cpu_ms": 65.97,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 65.89,
+            "cpu_ms": 65.67,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 65.7,
+            "cpu_ms": 65.45,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 65.05,
+            "cpu_ms": 64.82,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 915.17,
+            "cpu_ms": 911.32,
+            "rss_kib": 168732
+          },
+          {
+            "wall_ms": 771.56,
+            "cpu_ms": 771.28,
+            "rss_kib": 168736
+          },
+          {
+            "wall_ms": 865.79,
+            "cpu_ms": 858.85,
+            "rss_kib": 168736
+          },
+          {
+            "wall_ms": 824.89,
+            "cpu_ms": 824.59,
+            "rss_kib": 168736
+          },
+          {
+            "wall_ms": 766.41,
+            "cpu_ms": 766.15,
+            "rss_kib": 168736
+          }
+        ]
+      }
+    },
+    "82": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.66,
+            "cpu_ms": 1.45,
+            "rss_kib": 14848
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.3,
+            "cpu_ms": 1.17,
+            "rss_kib": 14848
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 13.52,
+            "cpu_ms": 13.38,
+            "rss_kib": 14848
+          }
+        ]
+      }
+    },
+    "83": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 29.64,
+            "cpu_ms": 29.38,
+            "rss_kib": 14848
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.52,
+            "cpu_ms": 28.69,
+            "rss_kib": 14848
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 329.66,
+            "cpu_ms": 328.92,
+            "rss_kib": 69116
+          }
+        ]
+      }
+    },
+    "84": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 24.81,
+            "cpu_ms": 24.59,
+            "rss_kib": 14848
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 25.29,
+            "cpu_ms": 25.08,
+            "rss_kib": 14848
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 284.77,
+            "cpu_ms": 284.51,
+            "rss_kib": 70020
+          }
+        ]
+      }
+    },
+    "85": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.12,
+            "cpu_ms": 30.85,
+            "rss_kib": 14848
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 34.06,
+            "cpu_ms": 33.83,
+            "rss_kib": 14848
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 372.25,
+            "cpu_ms": 371.8,
+            "rss_kib": 76384
+          }
+        ]
+      }
+    },
+    "86": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.65,
+            "cpu_ms": 31.45,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 43.49,
+            "cpu_ms": 43.16,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 491.57,
+            "cpu_ms": 491.04,
+            "rss_kib": 83688
+          }
+        ]
+      }
+    },
+    "87": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 39.56,
+            "cpu_ms": 39.29,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 56.59,
+            "cpu_ms": 56.35,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 642.98,
+            "cpu_ms": 642.07,
+            "rss_kib": 114364
+          }
+        ]
+      }
+    },
+    "88": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 47.27,
+            "cpu_ms": 46.97,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 51.85,
+            "cpu_ms": 51.61,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 46.22,
+            "cpu_ms": 45.88,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 64.65,
+            "cpu_ms": 64.33,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 43.62,
+            "cpu_ms": 43.38,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 89.81,
+            "cpu_ms": 89.5,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 88.64,
+            "cpu_ms": 88.33,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 83.59,
+            "cpu_ms": 83.32,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 96.75,
+            "cpu_ms": 96.15,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 86.2,
+            "cpu_ms": 85.83,
+            "rss_kib": 17280
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1212.42,
+            "cpu_ms": 1204.42,
+            "rss_kib": 221868
+          },
+          {
+            "wall_ms": 1106.95,
+            "cpu_ms": 1106.39,
+            "rss_kib": 221872
+          },
+          {
+            "wall_ms": 1163.7,
+            "cpu_ms": 1155.67,
+            "rss_kib": 221876
+          },
+          {
+            "wall_ms": 2721.25,
+            "cpu_ms": 2640.1,
+            "rss_kib": 221868
+          },
+          {
+            "wall_ms": 1751.02,
+            "cpu_ms": 1705.76,
+            "rss_kib": 221868
+          }
+        ]
+      }
+    },
+    "89": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.29,
+            "cpu_ms": 1.17,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.56,
+            "cpu_ms": 1.38,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.23,
+            "cpu_ms": 9.09,
+            "rss_kib": 14976
+          }
+        ]
+      }
+    },
+    "90": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 41.93,
+            "cpu_ms": 41.73,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 60.34,
+            "cpu_ms": 60.13,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 275.81,
+            "cpu_ms": 275.53,
+            "rss_kib": 69108
+          }
+        ]
+      }
+    },
+    "91": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 93.3,
+            "cpu_ms": 93.05,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 91.38,
+            "cpu_ms": 91.02,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 749.11,
+            "cpu_ms": 722.05,
+            "rss_kib": 70652
+          }
+        ]
+      }
+    },
+    "92": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 128.05,
+            "cpu_ms": 127.8,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 125.34,
+            "cpu_ms": 125.0,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 783.9,
+            "cpu_ms": 783.66,
+            "rss_kib": 88012
+          }
+        ]
+      }
+    },
+    "93": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 140.53,
+            "cpu_ms": 140.01,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 145.18,
+            "cpu_ms": 144.94,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1720.36,
+            "cpu_ms": 1685.06,
+            "rss_kib": 105136
+          }
+        ]
+      }
+    },
+    "94": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 159.55,
+            "cpu_ms": 159.3,
+            "rss_kib": 16904
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 191.87,
+            "cpu_ms": 191.64,
+            "rss_kib": 20140
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1720.02,
+            "cpu_ms": 1699.33,
+            "rss_kib": 142056
+          }
+        ]
+      }
+    },
+    "95": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 202.78,
+            "cpu_ms": 202.37,
+            "rss_kib": 31524
+          },
+          {
+            "wall_ms": 189.52,
+            "cpu_ms": 189.03,
+            "rss_kib": 31524
+          },
+          {
+            "wall_ms": 400.81,
+            "cpu_ms": 386.41,
+            "rss_kib": 31524
+          },
+          {
+            "wall_ms": 213.39,
+            "cpu_ms": 212.68,
+            "rss_kib": 31528
+          },
+          {
+            "wall_ms": 204.43,
+            "cpu_ms": 203.74,
+            "rss_kib": 31528
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 260.27,
+            "cpu_ms": 259.91,
+            "rss_kib": 36656
+          },
+          {
+            "wall_ms": 229.32,
+            "cpu_ms": 229.07,
+            "rss_kib": 36656
+          },
+          {
+            "wall_ms": 300.92,
+            "cpu_ms": 300.23,
+            "rss_kib": 36652
+          },
+          {
+            "wall_ms": 247.58,
+            "cpu_ms": 247.11,
+            "rss_kib": 36656
+          },
+          {
+            "wall_ms": 252.03,
+            "cpu_ms": 251.77,
+            "rss_kib": 36656
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 2436.63,
+            "cpu_ms": 2414.01,
+            "rss_kib": 274452
+          },
+          {
+            "wall_ms": 2257.14,
+            "cpu_ms": 2239.81,
+            "rss_kib": 274452
+          },
+          {
+            "wall_ms": 2139.87,
+            "cpu_ms": 2128.17,
+            "rss_kib": 274452
+          },
+          {
+            "wall_ms": 2084.78,
+            "cpu_ms": 2072.24,
+            "rss_kib": 274456
+          },
+          {
+            "wall_ms": 2086.02,
+            "cpu_ms": 2073.55,
+            "rss_kib": 274452
+          }
+        ]
+      }
+    },
+    "96": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.41,
+            "cpu_ms": 1.28,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.04,
+            "cpu_ms": 0.94,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.56,
+            "cpu_ms": 9.36,
+            "rss_kib": 14976
+          }
+        ]
+      }
+    },
+    "97": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 41.55,
+            "cpu_ms": 41.36,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 40.09,
+            "cpu_ms": 39.91,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 278.94,
+            "cpu_ms": 278.72,
+            "rss_kib": 72348
+          }
+        ]
+      }
+    },
+    "98": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 48.88,
+            "cpu_ms": 48.63,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 50.8,
+            "cpu_ms": 50.51,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 354.26,
+            "cpu_ms": 354.03,
+            "rss_kib": 73668
+          }
+        ]
+      }
+    },
+    "99": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 74.28,
+            "cpu_ms": 73.81,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 76.26,
+            "cpu_ms": 75.94,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 851.64,
+            "cpu_ms": 827.66,
+            "rss_kib": 90684
+          }
+        ]
+      }
+    },
+    "100": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 81.28,
+            "cpu_ms": 81.03,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 88.22,
+            "cpu_ms": 87.92,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 958.2,
+            "cpu_ms": 954.7,
+            "rss_kib": 109076
+          }
+        ]
+      }
+    },
+    "101": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 88.72,
+            "cpu_ms": 88.44,
+            "rss_kib": 17436
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 122.25,
+            "cpu_ms": 121.47,
+            "rss_kib": 21224
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1335.17,
+            "cpu_ms": 1334.89,
+            "rss_kib": 146424
+          }
+        ]
+      }
+    },
+    "102": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 157.93,
+            "cpu_ms": 157.41,
+            "rss_kib": 33192
+          },
+          {
+            "wall_ms": 378.56,
+            "cpu_ms": 360.35,
+            "rss_kib": 33188
+          },
+          {
+            "wall_ms": 159.4,
+            "cpu_ms": 158.82,
+            "rss_kib": 33188
+          },
+          {
+            "wall_ms": 411.65,
+            "cpu_ms": 368.04,
+            "rss_kib": 33188
+          },
+          {
+            "wall_ms": 168.53,
+            "cpu_ms": 168.27,
+            "rss_kib": 33192
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 198.94,
+            "cpu_ms": 198.67,
+            "rss_kib": 40884
+          },
+          {
+            "wall_ms": 207.74,
+            "cpu_ms": 207.03,
+            "rss_kib": 40880
+          },
+          {
+            "wall_ms": 204.96,
+            "cpu_ms": 204.34,
+            "rss_kib": 40880
+          },
+          {
+            "wall_ms": 187.99,
+            "cpu_ms": 187.42,
+            "rss_kib": 40880
+          },
+          {
+            "wall_ms": 203.24,
+            "cpu_ms": 202.9,
+            "rss_kib": 40884
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 2081.56,
+            "cpu_ms": 2055.8,
+            "rss_kib": 281200
+          },
+          {
+            "wall_ms": 1959.43,
+            "cpu_ms": 1946.84,
+            "rss_kib": 281196
+          },
+          {
+            "wall_ms": 1900.89,
+            "cpu_ms": 1888.7,
+            "rss_kib": 281200
+          },
+          {
+            "wall_ms": 1803.46,
+            "cpu_ms": 1802.99,
+            "rss_kib": 281200
+          },
+          {
+            "wall_ms": 1886.69,
+            "cpu_ms": 1864.29,
+            "rss_kib": 281192
+          }
+        ]
+      }
+    },
+    "103": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.6,
+            "cpu_ms": 1.42,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.2,
+            "cpu_ms": 1.08,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 10.11,
+            "cpu_ms": 10.0,
+            "rss_kib": 14976
+          }
+        ]
+      }
+    },
+    "104": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 22.5,
+            "cpu_ms": 22.28,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 22.37,
+            "cpu_ms": 22.22,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 239.52,
+            "cpu_ms": 239.32,
+            "rss_kib": 69096
+          }
+        ]
+      }
+    },
+    "105": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 21.82,
+            "cpu_ms": 21.61,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 22.51,
+            "cpu_ms": 22.34,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 250.6,
+            "cpu_ms": 250.33,
+            "rss_kib": 69888
+          }
+        ]
+      }
+    },
+    "106": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 26.34,
+            "cpu_ms": 26.02,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.19,
+            "cpu_ms": 28.99,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 314.32,
+            "cpu_ms": 314.08,
+            "rss_kib": 72436
+          }
+        ]
+      }
+    },
+    "107": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.53,
+            "cpu_ms": 30.88,
+            "rss_kib": 14976
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 36.78,
+            "cpu_ms": 36.56,
+            "rss_kib": 14976
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 514.79,
+            "cpu_ms": 479.69,
+            "rss_kib": 75536
+          }
+        ]
+      }
+    },
+    "108": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 32.72,
+            "cpu_ms": 32.49,
+            "rss_kib": 15100
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 45.05,
+            "cpu_ms": 44.71,
+            "rss_kib": 15100
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 461.89,
+            "cpu_ms": 461.58,
+            "rss_kib": 81652
+          }
+        ]
+      }
+    },
+    "109": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 37.41,
+            "cpu_ms": 37.18,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 39.37,
+            "cpu_ms": 38.7,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 37.08,
+            "cpu_ms": 36.73,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 42.34,
+            "cpu_ms": 42.0,
+            "rss_kib": 20992
+          },
+          {
+            "wall_ms": 38.9,
+            "cpu_ms": 38.44,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 68.74,
+            "cpu_ms": 68.52,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 66.1,
+            "cpu_ms": 65.87,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 65.16,
+            "cpu_ms": 64.94,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 67.54,
+            "cpu_ms": 67.24,
+            "rss_kib": 17152
+          },
+          {
+            "wall_ms": 69.01,
+            "cpu_ms": 68.71,
+            "rss_kib": 17152
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 644.29,
+            "cpu_ms": 643.94,
+            "rss_kib": 138912
+          },
+          {
+            "wall_ms": 764.81,
+            "cpu_ms": 736.54,
+            "rss_kib": 138912
+          },
+          {
+            "wall_ms": 644.84,
+            "cpu_ms": 644.58,
+            "rss_kib": 138916
+          },
+          {
+            "wall_ms": 662.59,
+            "cpu_ms": 662.21,
+            "rss_kib": 138912
+          },
+          {
+            "wall_ms": 807.76,
+            "cpu_ms": 777.22,
+            "rss_kib": 138916
+          }
+        ]
+      }
+    },
+    "110": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.26,
+            "cpu_ms": 1.15,
+            "rss_kib": 15100
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.65,
+            "cpu_ms": 1.43,
+            "rss_kib": 15100
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 9.67,
+            "cpu_ms": 9.51,
+            "rss_kib": 15100
+          }
+        ]
+      }
+    },
+    "111": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 24.25,
+            "cpu_ms": 24.0,
+            "rss_kib": 15100
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 24.65,
+            "cpu_ms": 24.35,
+            "rss_kib": 15100
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 274.61,
+            "cpu_ms": 274.39,
+            "rss_kib": 69108
+          }
+        ]
+      }
+    },
+    "112": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 25.23,
+            "cpu_ms": 24.97,
+            "rss_kib": 15100
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 25.5,
+            "cpu_ms": 25.27,
+            "rss_kib": 15100
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 303.62,
+            "cpu_ms": 303.38,
+            "rss_kib": 69912
+          }
+        ]
+      }
+    },
+    "113": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 66.11,
+            "cpu_ms": 46.75,
+            "rss_kib": 15100
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 33.14,
+            "cpu_ms": 32.91,
+            "rss_kib": 15100
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 342.76,
+            "cpu_ms": 342.52,
+            "rss_kib": 76292
+          }
+        ]
+      }
+    },
+    "114": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.82,
+            "cpu_ms": 31.57,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 38.61,
+            "cpu_ms": 38.41,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 441.41,
+            "cpu_ms": 441.07,
+            "rss_kib": 83772
+          }
+        ]
+      }
+    },
+    "115": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 35.33,
+            "cpu_ms": 35.03,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 54.34,
+            "cpu_ms": 54.01,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 550.43,
+            "cpu_ms": 550.17,
+            "rss_kib": 99356
+          }
+        ]
+      }
+    },
+    "116": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 44.74,
+            "cpu_ms": 44.09,
+            "rss_kib": 21120
+          },
+          {
+            "wall_ms": 43.46,
+            "cpu_ms": 43.22,
+            "rss_kib": 21120
+          },
+          {
+            "wall_ms": 40.73,
+            "cpu_ms": 40.44,
+            "rss_kib": 21120
+          },
+          {
+            "wall_ms": 41.62,
+            "cpu_ms": 41.4,
+            "rss_kib": 21120
+          },
+          {
+            "wall_ms": 48.94,
+            "cpu_ms": 48.55,
+            "rss_kib": 21120
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 75.03,
+            "cpu_ms": 74.76,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 77.26,
+            "cpu_ms": 77.02,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 73.5,
+            "cpu_ms": 73.2,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 184.87,
+            "cpu_ms": 157.11,
+            "rss_kib": 17280
+          },
+          {
+            "wall_ms": 77.27,
+            "cpu_ms": 76.97,
+            "rss_kib": 17280
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 856.73,
+            "cpu_ms": 831.83,
+            "rss_kib": 190764
+          },
+          {
+            "wall_ms": 740.28,
+            "cpu_ms": 740.02,
+            "rss_kib": 190764
+          },
+          {
+            "wall_ms": 734.66,
+            "cpu_ms": 734.36,
+            "rss_kib": 199208
+          },
+          {
+            "wall_ms": 757.51,
+            "cpu_ms": 756.75,
+            "rss_kib": 190764
+          },
+          {
+            "wall_ms": 723.89,
+            "cpu_ms": 723.63,
+            "rss_kib": 190768
+          }
+        ]
+      }
+    },
+    "117": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.73,
+            "cpu_ms": 1.52,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.15,
+            "cpu_ms": 1.04,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 12.11,
+            "cpu_ms": 11.86,
+            "rss_kib": 15228
+          }
+        ]
+      }
+    },
+    "118": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 43.87,
+            "cpu_ms": 43.65,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 42.19,
+            "cpu_ms": 41.98,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 380.89,
+            "cpu_ms": 355.92,
+            "rss_kib": 69112
+          }
+        ]
+      }
+    },
+    "119": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 77.01,
+            "cpu_ms": 76.78,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 79.8,
+            "cpu_ms": 79.56,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 432.79,
+            "cpu_ms": 432.54,
+            "rss_kib": 70736
+          }
+        ]
+      }
+    },
+    "120": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 128.2,
+            "cpu_ms": 127.96,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 127.75,
+            "cpu_ms": 127.5,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 665.21,
+            "cpu_ms": 664.95,
+            "rss_kib": 87944
+          }
+        ]
+      }
+    },
+    "121": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 257.94,
+            "cpu_ms": 231.88,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 147.55,
+            "cpu_ms": 147.24,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1076.68,
+            "cpu_ms": 1076.4,
+            "rss_kib": 102892
+          }
+        ]
+      }
+    },
+    "122": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 156.35,
+            "cpu_ms": 156.1,
+            "rss_kib": 19968
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 184.21,
+            "cpu_ms": 183.93,
+            "rss_kib": 20144
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1538.4,
+            "cpu_ms": 1515.07,
+            "rss_kib": 144748
+          }
+        ]
+      }
+    },
+    "123": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 225.81,
+            "cpu_ms": 225.24,
+            "rss_kib": 36352
+          },
+          {
+            "wall_ms": 329.42,
+            "cpu_ms": 321.01,
+            "rss_kib": 36352
+          },
+          {
+            "wall_ms": 198.2,
+            "cpu_ms": 197.93,
+            "rss_kib": 36352
+          },
+          {
+            "wall_ms": 210.61,
+            "cpu_ms": 210.25,
+            "rss_kib": 36352
+          },
+          {
+            "wall_ms": 208.7,
+            "cpu_ms": 208.4,
+            "rss_kib": 36352
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 315.91,
+            "cpu_ms": 297.22,
+            "rss_kib": 36656
+          },
+          {
+            "wall_ms": 252.87,
+            "cpu_ms": 252.17,
+            "rss_kib": 36656
+          },
+          {
+            "wall_ms": 260.42,
+            "cpu_ms": 259.92,
+            "rss_kib": 36652
+          },
+          {
+            "wall_ms": 245.66,
+            "cpu_ms": 245.41,
+            "rss_kib": 36656
+          },
+          {
+            "wall_ms": 244.76,
+            "cpu_ms": 244.48,
+            "rss_kib": 36656
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 2392.0,
+            "cpu_ms": 2350.98,
+            "rss_kib": 274196
+          },
+          {
+            "wall_ms": 2252.28,
+            "cpu_ms": 2218.63,
+            "rss_kib": 274196
+          },
+          {
+            "wall_ms": 2164.29,
+            "cpu_ms": 2140.04,
+            "rss_kib": 274200
+          },
+          {
+            "wall_ms": 2061.49,
+            "cpu_ms": 2035.12,
+            "rss_kib": 274196
+          },
+          {
+            "wall_ms": 2110.89,
+            "cpu_ms": 2087.84,
+            "rss_kib": 274196
+          }
+        ]
+      }
+    },
+    "124": {
+      "N": 300,
+      "Q": 300,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 1.63,
+            "cpu_ms": 1.44,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 1.23,
+            "cpu_ms": 1.11,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 8.85,
+            "cpu_ms": 8.73,
+            "rss_kib": 15228
+          }
+        ]
+      }
+    },
+    "125": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 42.51,
+            "cpu_ms": 42.3,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 46.96,
+            "cpu_ms": 46.28,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 280.35,
+            "cpu_ms": 280.1,
+            "rss_kib": 72328
+          }
+        ]
+      }
+    },
+    "126": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 47.83,
+            "cpu_ms": 47.6,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 48.53,
+            "cpu_ms": 48.3,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 335.86,
+            "cpu_ms": 335.57,
+            "rss_kib": 73832
+          }
+        ]
+      }
+    },
+    "127": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 69.77,
+            "cpu_ms": 69.51,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 73.84,
+            "cpu_ms": 72.89,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 507.89,
+            "cpu_ms": 507.63,
+            "rss_kib": 91104
+          }
+        ]
+      }
+    },
+    "128": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 78.31,
+            "cpu_ms": 77.59,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 88.23,
+            "cpu_ms": 87.97,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1028.92,
+            "cpu_ms": 1003.06,
+            "rss_kib": 114508
+          }
+        ]
+      }
+    },
+    "129": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 90.98,
+            "cpu_ms": 90.43,
+            "rss_kib": 20992
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 105.12,
+            "cpu_ms": 104.89,
+            "rss_kib": 21224
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1383.92,
+            "cpu_ms": 1359.54,
+            "rss_kib": 151960
+          }
+        ]
+      }
+    },
+    "130": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 154.28,
+            "cpu_ms": 154.04,
+            "rss_kib": 40576
+          },
+          {
+            "wall_ms": 189.88,
+            "cpu_ms": 189.63,
+            "rss_kib": 40576
+          },
+          {
+            "wall_ms": 174.89,
+            "cpu_ms": 174.35,
+            "rss_kib": 40576
+          },
+          {
+            "wall_ms": 168.31,
+            "cpu_ms": 168.04,
+            "rss_kib": 40576
+          },
+          {
+            "wall_ms": 148.23,
+            "cpu_ms": 147.68,
+            "rss_kib": 40576
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 177.61,
+            "cpu_ms": 177.35,
+            "rss_kib": 40884
+          },
+          {
+            "wall_ms": 193.45,
+            "cpu_ms": 193.17,
+            "rss_kib": 40880
+          },
+          {
+            "wall_ms": 204.17,
+            "cpu_ms": 203.93,
+            "rss_kib": 40880
+          },
+          {
+            "wall_ms": 184.45,
+            "cpu_ms": 184.2,
+            "rss_kib": 40880
+          },
+          {
+            "wall_ms": 225.28,
+            "cpu_ms": 224.99,
+            "rss_kib": 40880
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1981.43,
+            "cpu_ms": 1959.25,
+            "rss_kib": 293472
+          },
+          {
+            "wall_ms": 1913.78,
+            "cpu_ms": 1891.41,
+            "rss_kib": 293488
+          },
+          {
+            "wall_ms": 1963.48,
+            "cpu_ms": 1931.98,
+            "rss_kib": 293484
+          },
+          {
+            "wall_ms": 1802.04,
+            "cpu_ms": 1779.28,
+            "rss_kib": 293480
+          },
+          {
+            "wall_ms": 1814.59,
+            "cpu_ms": 1789.61,
+            "rss_kib": 293484
+          }
+        ]
+      }
+    },
+    "131": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 28.96,
+            "cpu_ms": 28.73,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.56,
+            "cpu_ms": 29.26,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 246.04,
+            "cpu_ms": 245.73,
+            "rss_kib": 72344
+          }
+        ]
+      }
+    },
+    "132": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 30.31,
+            "cpu_ms": 30.09,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 31.29,
+            "cpu_ms": 31.09,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 381.1,
+            "cpu_ms": 357.43,
+            "rss_kib": 73128
+          }
+        ]
+      }
+    },
+    "133": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 36.76,
+            "cpu_ms": 36.44,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 39.19,
+            "cpu_ms": 38.98,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 358.15,
+            "cpu_ms": 357.75,
+            "rss_kib": 84144
+          }
+        ]
+      }
+    },
+    "134": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 41.42,
+            "cpu_ms": 41.19,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 50.48,
+            "cpu_ms": 50.22,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 441.38,
+            "cpu_ms": 441.08,
+            "rss_kib": 98360
+          }
+        ]
+      }
+    },
+    "135": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 51.25,
+            "cpu_ms": 50.74,
+            "rss_kib": 16128
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 66.04,
+            "cpu_ms": 65.81,
+            "rss_kib": 17252
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 755.9,
+            "cpu_ms": 725.96,
+            "rss_kib": 149608
+          }
+        ]
+      }
+    },
+    "136": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 69.41,
+            "cpu_ms": 69.09,
+            "rss_kib": 30848
+          },
+          {
+            "wall_ms": 65.11,
+            "cpu_ms": 64.82,
+            "rss_kib": 30848
+          },
+          {
+            "wall_ms": 63.44,
+            "cpu_ms": 63.19,
+            "rss_kib": 30848
+          },
+          {
+            "wall_ms": 232.29,
+            "cpu_ms": 206.16,
+            "rss_kib": 30848
+          },
+          {
+            "wall_ms": 65.68,
+            "cpu_ms": 64.97,
+            "rss_kib": 30848
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 100.13,
+            "cpu_ms": 99.88,
+            "rss_kib": 32928
+          },
+          {
+            "wall_ms": 106.61,
+            "cpu_ms": 106.37,
+            "rss_kib": 32928
+          },
+          {
+            "wall_ms": 102.88,
+            "cpu_ms": 102.6,
+            "rss_kib": 32932
+          },
+          {
+            "wall_ms": 108.56,
+            "cpu_ms": 107.89,
+            "rss_kib": 32932
+          },
+          {
+            "wall_ms": 99.21,
+            "cpu_ms": 98.97,
+            "rss_kib": 32928
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1024.12,
+            "cpu_ms": 1023.85,
+            "rss_kib": 288108
+          },
+          {
+            "wall_ms": 1298.1,
+            "cpu_ms": 1275.05,
+            "rss_kib": 288108
+          },
+          {
+            "wall_ms": 945.12,
+            "cpu_ms": 944.84,
+            "rss_kib": 288108
+          },
+          {
+            "wall_ms": 963.38,
+            "cpu_ms": 963.07,
+            "rss_kib": 288112
+          },
+          {
+            "wall_ms": 1053.18,
+            "cpu_ms": 1023.88,
+            "rss_kib": 288108
+          }
+        ]
+      }
+    },
+    "137": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 29.46,
+            "cpu_ms": 29.2,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.63,
+            "cpu_ms": 29.36,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 246.13,
+            "cpu_ms": 245.87,
+            "rss_kib": 74224
+          }
+        ]
+      }
+    },
+    "138": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.52,
+            "cpu_ms": 31.29,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 31.0,
+            "cpu_ms": 30.75,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 269.49,
+            "cpu_ms": 269.22,
+            "rss_kib": 73000
+          }
+        ]
+      }
+    },
+    "139": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 37.31,
+            "cpu_ms": 37.02,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 42.71,
+            "cpu_ms": 42.43,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 407.26,
+            "cpu_ms": 407.01,
+            "rss_kib": 82372
+          }
+        ]
+      }
+    },
+    "140": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 46.93,
+            "cpu_ms": 46.32,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 62.32,
+            "cpu_ms": 62.04,
+            "rss_kib": 15228
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 753.59,
+            "cpu_ms": 721.32,
+            "rss_kib": 90792
+          }
+        ]
+      }
+    },
+    "141": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 53.63,
+            "cpu_ms": 53.4,
+            "rss_kib": 15228
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 69.14,
+            "cpu_ms": 68.79,
+            "rss_kib": 17252
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 675.89,
+            "cpu_ms": 675.61,
+            "rss_kib": 124520
+          }
+        ]
+      }
+    },
+    "142": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 69.51,
+            "cpu_ms": 69.25,
+            "rss_kib": 25128
+          },
+          {
+            "wall_ms": 63.18,
+            "cpu_ms": 62.91,
+            "rss_kib": 25124
+          },
+          {
+            "wall_ms": 64.81,
+            "cpu_ms": 64.34,
+            "rss_kib": 25124
+          },
+          {
+            "wall_ms": 63.11,
+            "cpu_ms": 62.86,
+            "rss_kib": 25124
+          },
+          {
+            "wall_ms": 62.19,
+            "cpu_ms": 61.96,
+            "rss_kib": 25128
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 103.28,
+            "cpu_ms": 103.04,
+            "rss_kib": 32928
+          },
+          {
+            "wall_ms": 104.53,
+            "cpu_ms": 104.01,
+            "rss_kib": 32928
+          },
+          {
+            "wall_ms": 102.81,
+            "cpu_ms": 102.56,
+            "rss_kib": 32928
+          },
+          {
+            "wall_ms": 102.01,
+            "cpu_ms": 101.72,
+            "rss_kib": 32944
+          },
+          {
+            "wall_ms": 107.69,
+            "cpu_ms": 107.4,
+            "rss_kib": 32928
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 1111.58,
+            "cpu_ms": 1082.75,
+            "rss_kib": 242028
+          },
+          {
+            "wall_ms": 943.23,
+            "cpu_ms": 942.95,
+            "rss_kib": 242028
+          },
+          {
+            "wall_ms": 1011.93,
+            "cpu_ms": 988.72,
+            "rss_kib": 242028
+          },
+          {
+            "wall_ms": 1015.78,
+            "cpu_ms": 994.91,
+            "rss_kib": 242032
+          },
+          {
+            "wall_ms": 981.35,
+            "cpu_ms": 981.08,
+            "rss_kib": 242028
+          }
+        ]
+      }
+    },
+    "143": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 29.07,
+            "cpu_ms": 28.81,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.83,
+            "cpu_ms": 29.57,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 245.96,
+            "cpu_ms": 245.69,
+            "rss_kib": 74480
+          }
+        ]
+      }
+    },
+    "144": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.3,
+            "cpu_ms": 31.07,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 100.21,
+            "cpu_ms": 94.26,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 263.27,
+            "cpu_ms": 262.98,
+            "rss_kib": 73036
+          }
+        ]
+      }
+    },
+    "145": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 34.63,
+            "cpu_ms": 34.34,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 37.73,
+            "cpu_ms": 37.51,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 343.51,
+            "cpu_ms": 343.26,
+            "rss_kib": 80592
+          }
+        ]
+      }
+    },
+    "146": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 39.33,
+            "cpu_ms": 39.1,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 47.79,
+            "cpu_ms": 47.45,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 419.74,
+            "cpu_ms": 419.51,
+            "rss_kib": 91304
+          }
+        ]
+      }
+    },
+    "147": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 45.46,
+            "cpu_ms": 45.21,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 61.56,
+            "cpu_ms": 61.32,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 568.95,
+            "cpu_ms": 568.69,
+            "rss_kib": 128896
+          }
+        ]
+      }
+    },
+    "148": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 61.89,
+            "cpu_ms": 61.61,
+            "rss_kib": 25856
+          },
+          {
+            "wall_ms": 55.66,
+            "cpu_ms": 55.39,
+            "rss_kib": 25856
+          },
+          {
+            "wall_ms": 55.66,
+            "cpu_ms": 55.41,
+            "rss_kib": 25984
+          },
+          {
+            "wall_ms": 58.03,
+            "cpu_ms": 57.73,
+            "rss_kib": 25984
+          },
+          {
+            "wall_ms": 56.97,
+            "cpu_ms": 56.68,
+            "rss_kib": 25984
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 92.18,
+            "cpu_ms": 91.94,
+            "rss_kib": 25064
+          },
+          {
+            "wall_ms": 93.42,
+            "cpu_ms": 93.17,
+            "rss_kib": 25064
+          },
+          {
+            "wall_ms": 93.26,
+            "cpu_ms": 93.02,
+            "rss_kib": 25068
+          },
+          {
+            "wall_ms": 91.5,
+            "cpu_ms": 91.26,
+            "rss_kib": 25064
+          },
+          {
+            "wall_ms": 95.99,
+            "cpu_ms": 95.31,
+            "rss_kib": 25064
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 991.01,
+            "cpu_ms": 990.76,
+            "rss_kib": 251240
+          },
+          {
+            "wall_ms": 987.17,
+            "cpu_ms": 964.98,
+            "rss_kib": 251244
+          },
+          {
+            "wall_ms": 934.02,
+            "cpu_ms": 933.74,
+            "rss_kib": 251500
+          },
+          {
+            "wall_ms": 978.78,
+            "cpu_ms": 955.2,
+            "rss_kib": 251116
+          },
+          {
+            "wall_ms": 913.5,
+            "cpu_ms": 913.22,
+            "rss_kib": 251244
+          }
+        ]
+      }
+    },
+    "149": {
+      "N": 300,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 29.27,
+            "cpu_ms": 29.06,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.38,
+            "cpu_ms": 29.16,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 245.45,
+            "cpu_ms": 245.2,
+            "rss_kib": 72336
+          }
+        ]
+      }
+    },
+    "150": {
+      "N": 10000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 31.67,
+            "cpu_ms": 31.07,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 29.82,
+            "cpu_ms": 29.62,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 406.04,
+            "cpu_ms": 377.05,
+            "rss_kib": 72932
+          }
+        ]
+      }
+    },
+    "151": {
+      "N": 125000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 36.47,
+            "cpu_ms": 36.19,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 39.46,
+            "cpu_ms": 39.23,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 349.61,
+            "cpu_ms": 349.38,
+            "rss_kib": 78916
+          }
+        ]
+      }
+    },
+    "152": {
+      "N": 250000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 40.06,
+            "cpu_ms": 39.79,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 48.56,
+            "cpu_ms": 48.29,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 440.78,
+            "cpu_ms": 440.46,
+            "rss_kib": 87876
+          }
+        ]
+      }
+    },
+    "153": {
+      "N": 500000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 143.19,
+            "cpu_ms": 119.83,
+            "rss_kib": 15356
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 65.16,
+            "cpu_ms": 64.86,
+            "rss_kib": 15356
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 572.54,
+            "cpu_ms": 572.27,
+            "rss_kib": 116584
+          }
+        ]
+      }
+    },
+    "154": {
+      "N": 1000000,
+      "Q": 1000000,
+      "runs": {
+        "cartesian_cpp": [
+          {
+            "wall_ms": 58.39,
+            "cpu_ms": 58.1,
+            "rss_kib": 21160
+          },
+          {
+            "wall_ms": 58.3,
+            "cpu_ms": 57.0,
+            "rss_kib": 21156
+          },
+          {
+            "wall_ms": 57.42,
+            "cpu_ms": 57.18,
+            "rss_kib": 21156
+          },
+          {
+            "wall_ms": 55.48,
+            "cpu_ms": 55.23,
+            "rss_kib": 21156
+          },
+          {
+            "wall_ms": 59.02,
+            "cpu_ms": 58.72,
+            "rss_kib": 21160
+          }
+        ],
+        "editorial_cpp": [
+          {
+            "wall_ms": 98.41,
+            "cpu_ms": 98.16,
+            "rss_kib": 25064
+          },
+          {
+            "wall_ms": 133.89,
+            "cpu_ms": 133.54,
+            "rss_kib": 25064
+          },
+          {
+            "wall_ms": 93.82,
+            "cpu_ms": 93.58,
+            "rss_kib": 25068
+          },
+          {
+            "wall_ms": 95.06,
+            "cpu_ms": 94.83,
+            "rss_kib": 25056
+          },
+          {
+            "wall_ms": 101.78,
+            "cpu_ms": 101.16,
+            "rss_kib": 25064
+          }
+        ],
+        "integer_python": [
+          {
+            "wall_ms": 962.63,
+            "cpu_ms": 962.36,
+            "rss_kib": 226284
+          },
+          {
+            "wall_ms": 946.36,
+            "cpu_ms": 921.23,
+            "rss_kib": 226288
+          },
+          {
+            "wall_ms": 927.04,
+            "cpu_ms": 924.79,
+            "rss_kib": 226284
+          },
+          {
+            "wall_ms": 974.65,
+            "cpu_ms": 950.77,
+            "rss_kib": 226288
+          },
+          {
+            "wall_ms": 916.78,
+            "cpu_ms": 916.47,
+            "rss_kib": 226288
+          }
+        ]
+      }
+    }
+  },
+  "members": 309,
+  "uncompressed_bytes": 3063004016,
+  "subtask_sizes": {
+    "1": 22,
+    "2": 44,
+    "3": 66,
+    "4": 88,
+    "5": 110,
+    "6": 132,
+    "7": 154
+  }
+}
