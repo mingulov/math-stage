@@ -1,0 +1,113 @@
+\section{Linear construction by merging candidate sets}\label{sec:chron}
+\begin{lemma}[Contained nodes]\label{lem:contain}
+Let an arbitrary ordered full binary tree have \(n\) leaves and real
+labels \(y_J\) on its nodes. For a window of leaves find a contained
+node maximizing \(y_J-\alpha |J|\), with ties by fewer leaves and
+then earlier start. A deterministic index takes \(O(n)\) time and
+peak words to build and \(O(\lgp)\) time per query.
+\end{lemma}
+
+The labels need not be additive. We first specify the order in which
+to merge the sets of labels. We next show what information to retain
+when two sets are merged. Finally, we bound the cost of merging sets
+whose lengths occur in an arbitrary order. The proof uses the classical
+idea of charging a trie collision to a destroyed cell~\cite{tries}.
+
+\subsection{The chronological merge tree}
+
+For each power of two \(s\) group the original tree nodes with sizes in \([s,2s)\) into connected components. Such a group is a single nested chain \(J_1\supset\cdots\supset J_k\): a parent cannot have two children in this band. The one-leaf group is terminal. In any other group list its side subtrees \(Q_1,\ldots,Q_{k+1}\) in this order:
+
+\begin{itemize}
+\tightlist
+\item
+  for \(i<k\), \(Q_i\) is the child of \(J_i\) other than \(J_{i+1}\);
+\item
+  \(Q_k,Q_{k+1}\) are the left and right children of \(J_k\).
+\end{itemize}
+
+Label a \(Q_i\) by L or R according to the side it occupies at that step. The \(Q_i\) partition \(J_1\). In original leaf order the L subtrees occur in increasing index, followed by the R subtrees in decreasing index. Each \(Q_i\) is the top of a lower-band group.
+
+Build a weighted search tree \(W\) on the chronological indices \(1,\ldots,k+1\), with weight \(w_i=|Q_i|\). At each nontrivial range split before and after a weighted median, making the median a leaf and discarding empty parts. Every resulting non-leaf child has at most half the parent weight. Its degree is at most three. Prefix sums and binary search locate a median in \(O(1+\log m)\) for weight \(m\). The total cost is linear, as justified below.
+
+Build three synchronized copies of the shape of \(W\):
+
+\begin{itemize}
+\tightlist
+\item
+  C: at \(i\le k\) put the one label of \(J_i\), with the last leaf empty;
+\item
+  L: at a left-labeled index put the entire merge tree for \(Q_i\), otherwise empty;
+\item
+  R: analogously for a right-labeled index.
+\end{itemize}
+
+Join the three roots for the group. Thus every original label occurs once. Use a binary expansion of any ternary merge by a constant-size connector. Keep the logical copies for query navigation. Assign all nonempty label leaves their depth-first ordinals so a known winning label can be routed to the appropriate merge child in constant time. Empty catalogs use null winners. The total number of merge nodes is linear.
+
+\paragraph*{Height and total weight charges.}
+To follow the physical leaf in \(Q_i\) costs \(O(1+\log(|J_1|/w_i))\) per group. The logarithms telescope and each group transition drops a band, hence a root-to-leaf route has length \(O(\log(n+1))\). More precisely fix an original leaf and consider the weights of the \(W\) ranges containing its chronological index over all its successive groups. They never increase. Within a group there are only constantly many in any band \([d,2d)\) by halving except at the final leaf. After the first group whose ranges visit this band, subsequent group roots have size below \(2d\) and decrease by bands. Thus only constantly many such ranges per leaf per band occur in total. This applies also to the group roots and to a constant number of copies or binary connectors. There are \(O(n/d)\) ranges of weight in \([d,2d)\), so summing \(O(1+\log m)\) over all these ranges gives \(O(n)\), by \(\sum_h(1+h)2^{-h}<\infty\).
+
+\paragraph*{Containment query.}
+Starting at a group, take its complete winner if its whole interval is inside the query and skip it if disjoint. Otherwise access its three copies. In L or R the physical intervals of the nonempty entries of any chronological range form one consecutive run of original leaves. Take the aggregate winner if wholly inside, discard if disjoint, and descend only if mixed. In C the intervals in a chronological range are nested. Take the aggregate winner if the largest is contained and discard if the smallest is not contained. Otherwise descend. All tests use stored endpoints and emptiness flags.
+
+Only the two excluded neighbors \(l-1,r\), when in the group, can force descent. This is immediate for L and R. For C, if the innermost \(J_k\) is not contained, there is no contained chain interval. Otherwise, a mixed range of C includes a transition \(J_i\) not contained but \(J_{i+1}\) contained. The side subtree \(Q_i\) must then contain one of the two excluded neighbors. In particular C descends along the path to index \(i\), not necessarily to the potentially much deeper successor \(i+1\). The same two excluded neighbors therefore bound all three traversals by a constant number of copies of their weighted paths, plus adjacent accepted or skipped nodes. The total visited size is \(O(\log(n+1))\). To attain this time it remains to recover the winner at every visited merge node in constant time after an initial search.
+
+\subsection{Cascade only the changes}
+
+At a nonempty merge node the upper envelope may be represented by its strict upper hull in increasing \(x\) order. For a fixed \(x\) retain only the largest \(y\), earliest in a tie. At collinearity remove the middle point: it cannot beat both ends under the shorter-length rule. Thus as \(\alpha\) increases, active lines are visited in decreasing \(x\) and at an equality the new smaller \(x\) owns the breakpoint.
+
+Consider a binary merge, its child \(D\) and a fixed price. If the parent winner belongs to \(D\), that is the child winner. Otherwise the child winner must be in this exception list:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every child hull line deleted in forming the parent hull;
+\item
+  Every child line at a parent-hull adjacency between the two child origins.
+\end{enumerate}
+
+Indeed suppose the child winner survives but loses at the price in question. Its parent-envelope cell lies on one side of the queried price. The immediate parent-envelope neighbor toward that price beats it there, including the specified equality convention. That neighbor must belong to the other child. This proves the list rule. A superset consisting of labels from \(D\) works just as well. No need to remember the old cells themselves.
+
+Build one static upper envelope of each edge's exception list, and keep the full root envelope. Provided the total size of these lists is linear and their records can be grouped in \(x\) order, a standard binary-tree fractional cascade takes linear work and words. For clarity, associate each exception envelope's increasing breakpoint list with the child, the full envelope with the root. Merge each list with every second entry from each child augmented list. Store its own original rank and both promoted counts at every prefix. After the root search at price \(\alpha\), the counts of promoted keys at most \(\alpha\) leave at most one additional unpromoted key to test per child, even at ties. The summed sizes are at most twice the original total, up to linear headers. Every visited child winner is therefore known in constant time: route the parent winner by ordinal, or use the local exception winner. Output the best of all accepted winners. A query never scans an exception list.
+
+\paragraph*{Directional special case.}
+In an ordinary balanced segment tree over points with strictly ordered \(x\), each binary merge just joins two \(x\)-separated hulls, deleting their offending end points until the bridge is valid. With doubly linked lists this costs constant work plus deletions. At most one new cross-origin adjacency is created. Each label is deleted at most once while building destructively. Thus all exceptions and work are linear, and the change rule gives logarithmic range-directional queries after linear preprocessing. Apply to \((i,Y_i)\) for earliest maxima and \((-i,-Y_i)\), reversing order, for latest minima. Integer keys of either sign permit the grouping method below. For earlier lost-edge cascading see Chazelle and Guibas~\cite[Lemma~6]{fctwo}.
+
+\subsection{Construct all the nonsorted merges in linear total work}
+
+The C copies are ordered in \(x\) and use only the simple separated merge above. In each group, after its C root has been formed, convert that one surviving chain hull to a binary trie on integer lengths. The L, R and group-root merges must combine lines in arbitrarily interleaved length order. Their inputs and results use destructive dyadic tries, plus linked hull lists. The only conversions from lists to tries are once per C root, or at the original singletons. There are no per-ancestor copies.
+
+\paragraph*{Linear initial trie budget.}
+For increasing positive distinct integer keys \(z_1<\cdots<z_t\le m\) their ordinary, not path-compressed, binary trie under the next power-of-two ceiling has \[
+ O\!\left(1+\log m+t+\sum_{i<t}\log(1+z_{i+1}-z_i)\right)
+\] nonempty nodes, and can be built within this bound. Use a root range starting at zero and extending past \(m\). Charge the first path, then insert each next key from the previous rightmost leaf by ascending to the common ancestor and descending the new path. To see the bound at height \(h\) (cell width \(2^h\)), separate consecutive gaps at least \(2^h\). Within each remaining run the number of different cells is at most two plus its span divided by \(2^h\). Summing over heights charges \(O(1+\log m)\) initially, and \(O(1+\log(1+g))\) per positive gap \(g\): one constant up to its logarithm and a geometric tail thereafter. Ascents use the same charge as descents.
+
+For a full chain its consecutive size gaps are the smaller-child sizes \(|Q_i|\) for \(i<k\), since the continuing child remains at least \(s\). Deleting some keys before conversion cannot increase the number of occupied trie nodes. The sum of \(\log(1+|Q_i|)\) over those edges is linear: smaller children in any one size band are pairwise disjoint because at the next such charge down a path the size at least halves. The group-root logarithms are also linear by the weight charge. Thus all initial trie allocations and construction work are linear.
+
+\paragraph*{Root padding.}
+A trie under a group root fits a domain of order its original leaf count. For L and R choose a domain based on the total weight \(m\) of the current \(W\) range, regardless of its color. All descendant lengths fit. At the group-root connector use \(|J_1|\). Growing a domain just adds unary roots on top, costing \(O(1+\log m)\) per logical range. This is linear in total by the weight charge. In particular a tiny singleton in a large group need not start with a full ambient-height trie.
+
+\paragraph*{Overlay.}
+At two aligned trie roots, return the other if either is empty. If both are nonempty, consume their two root cells and keep at most one. At a shared length retain the better parallel line. At an internal collision recursively overlay the lower halves and the upper halves. Concatenate the resulting two \(x\)-separated upper chains, popping offending end points as in the change lemma. Record every deleted line and both ends of each nonempty joining bridge as touched. Also record both lines at a parallel collision. Store the result's first and last hull points. Each genuine collision permanently consumes at least one allocated trie cell, and each popped line permanently leaves the computation. There are only linearly many allocations and original labels. Hence all collisions, empty calls, pops and touched records sum to \(O(n)\).
+
+The clipping detail is important. Keep a doubly linked list of the surviving hull and two endpoint pointers per trie cell. A join sees its two child chains as separate lists, trims their ends, sets the respective child-root endpoints and links the survivors. A clip at an ancestor only trims a prefix or suffix. It does not change an interior adjacency of the retained subchain. Do not walk back down the trie on every pop. When splitting a participating trie root later, push its endpoint restriction down one level. If both endpoints lie in one half, discard the other child and give those endpoints to that half. If they straddle the split, the left child's last and right child's first are still their stored join contacts. Replace just the two outside endpoints by the inherited ones, and sever the link across the split for the two recursive calls. Discarded whole subtries may be abandoned. These rules access only currently surviving endpoints or the two surviving split contacts. Empty input is handled before pushing. This pays constant time per participating cell, including the case of long deleted tails.
+
+\paragraph*{Why the touched lists suffice.}
+At each binary merge every deletion has been recorded, and every final adjacency between the two origins was made at a joining bridge: take the lowest dyadic cell in which the two surviving keys occupy different halves. Both input tries participated there since those keys came from different inputs. A later clip can trim ends but cannot create a new interior adjacency within that subchain. Thus the touched labels cover all exceptions. Transient extra labels do no harm. Record a touched label on the incoming edge of its own child, recognized by its fixed depth-first ordinal. For separated merges the same deletion and bridge rules apply directly.
+
+Collect the linear number of pairs (edge identifier, line identifier) and stable counting-sort by length and then edge identifier, both bounded integers of order \(n\). For the directional variant translate or reverse the bounded integer key. Remove parallel losers within each edge. Form the exception hulls by a scan. This is the only global grouping pass. No real breakpoint sorting is hidden here: the sorted hull lines already give their breakpoint order.
+
+\subsection{Putting the bounds together}
+
+The group hierarchy, its endpoint tests and all envelopes needed by the cascade take linear work and peak words. The temporary main hulls are consumed, not retained for each merge. All deleted or touched line records continue to refer to immutable original labels. The root lookup and two boundary descents take \(O(\log(n+1))\) time even when the original laminar tree is a comb. Thus the arbitrary-labeled contained-node claim holds. Combining it with the drawdown reduction gives the range claim.
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+Apply Lemma~\ref{lem:peel} with \(X_i=i\). Set
+\(y_{[a,b)}=Y_b-Y_a\) at each tree node, using two prefix reads.
+Apply Lemma~\ref{lem:contain} to the middle piece and the directional
+indexes to the other pieces. Compare the returned intervals by
+\eqref{eq:order}. Only a constant number of searches are needed.
+Arbitrary durations would replace the integer abscissae of the tries
+by real numbers. Sorting and ranking those numbers would already
+change the construction bound.
+\end{proof}

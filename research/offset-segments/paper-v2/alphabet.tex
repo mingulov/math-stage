@@ -1,0 +1,158 @@
+\section{How many prices require different answers?}\label{sec:alphabet}
+
+In this section the window is the whole array and the price is
+nonnegative, as in Jo and K\"oppl~\cite[Sections~5.2 and 7]{extendedtwo}.
+Call two prices \emph{incompatible} if no length--sum pair is optimal
+at both. Equal pairs at different positions count as the same answer.
+Let \(U_\Sigma(n)\) be the largest size of a pairwise incompatible
+set, over length-\(n\) words on the finite real alphabet \(\Sigma\).
+Using all its letters is optional.
+
+\begin{theorem}[Fixed alphabets]\label{thm:alpha}
+For every fixed integer \(s\ge2\),
+\[
+ \max_{|\Sigma|\le s}U_\Sigma(n)=\Theta_s(n^{s/(s+1)}).
+\]
+For a prescribed alphabet with at least two letters and positive
+maximum, put \(d=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}
+\{(1,x):x\in\Sigma\}\). Then \(U_\Sigma(n)=
+\Theta_\Sigma(n^{d/(d+1)})\).
+\end{theorem}
+
+For example, every fixed rational alphabet in the second statement
+has \(d=2\), while \(\{0,1,\sqrt2\}\) has \(d=3\). A nonpositive
+maximum gives one answer type. A positive singleton alphabet gives
+two for \(n\ge2\) and one for \(n=1\). If prices can have either sign,
+translate all letters and prices by a common constant. The same rank
+argument applies to the full price line.
+
+\begin{proof}
+The packing number of a word equals the number of different lines
+exposed on open intervals of positive prices. Choose one price inside
+each such piece for the lower bound. Conversely assign each price,
+including zero and breakpoints, the line active immediately to its
+right. Two prices assigned the same line are compatible. This also
+accounts for lines attaining the maximum only at a breakpoint.
+
+Choose one interval for each open piece. Their lengths are distinct,
+since parallel lines with smaller intercepts never win. They form a
+laminar forest. Indeed, if two intervals overlap without containment,
+the part of the higher-price winner outside the intersection is an
+end segment. Its score at that price is nonnegative by optimality.
+At the lower price its score is strictly positive, so adding it
+improves the other interval, a contradiction.
+
+Charge a leaf all its positions and a node with a single child the
+positions outside that child. These nonempty sets are pairwise
+disjoint. The number of branching nodes is at most the number of
+leaves by summing the child counts. The crucial point is that the
+charges at different single-child nodes have different length--sum
+pairs. In increasing order of length, the exposed points form a
+strictly concave polygonal chain. A charge is the chord from the
+child's point to its parent's point. If \(G\) interpolates the chain,
+two spans \(h>0\) beginning at distinct vertices \(x<y\) satisfy
+\[
+ G(x+h)-G(x)>G(y+h)-G(y)
+\]
+whenever both chords exist. Integrate the decreasing edge slopes over
+the two translated intervals. The comparison is strict on an initial
+part of length \(\min(h,y-x)\) because \(y\) is an interior corner.
+
+For integer \(L\ge1\) at most \(n/L\) charges have length above \(L\).
+There are at most \(L\) shorter or equal leaf lengths and
+\((L+1)^s\) possible short frequency vectors at single-child nodes.
+Taking \(L=\lceil n^{1/(s+1)}\rceil\) proves the uniform upper bound.
+For a fixed alphabet the generators have bounded rational coordinates
+in a chosen rational basis, with a common denominator. Thus only
+\(O_\Sigma(L^d)\) coordinate vectors can occur. Use
+\(L=\lceil n^{1/(d+1)}\rceil\) instead.
+
+For the matching lower bound choose \(d\) independent generators,
+including the letter \(M=\max\Sigma>0\). We need
+\(\Omega_\Sigma(L^d)\) primitive positive frequency vectors of length
+\(O_\Sigma(L)\) with positive mean. Choose coprime \(a,b\) between
+one and \(L\). There are \(\Omega(L^2)\) choices because the fraction
+with a common divisor is bounded by \(\sum_{j\ge2}j^{-2}<1\).
+For \(d=2\) use \(b\) copies of the smaller letter and \(a+Cb\) of
+\(M\). For \(d\ge3\) give two smaller letters counts \(a,b\), give
+each remaining smaller letter an arbitrary count from one to \(L\),
+and choose the count of \(M\) from \(CL+1\) to \((C+1)L\).
+A fixed sufficiently large integer \(C\) makes every mean positive.
+Equality of means would give identical frequency proportions by
+rational independence, and hence identical primitive vectors.
+
+For each vector write one block in nondecreasing letter order.
+Arrange the blocks by strictly decreasing mean. Prepend a run of
+\(M\) longer than the entire tail. At any price between two consecutive
+means an interval missing this run loses to the run alone. An interval
+meeting the run improves by including it all. Within one block the
+prefix scores lie on or below the chord between its boundary scores
+because successive increments are nondecreasing. The boundary scores
+are distinct, so the unique optimum takes every positive-gain block
+and stops before the next one. This produces \(\Omega_\Sigma(L^d)\)
+incompatible prices at cost \(O_\Sigma(L^{d+1})\) letters. Choose
+\(L\) a sufficiently small constant times \(n^{1/(d+1)}\), rounded
+down, and extend the initial run to lengthen the word as needed.
+
+Finally let \(\theta=2^{1/s}\) and use
+\(1,\theta,\ldots,\theta^{s-1}\). Eisenstein's criterion at 2 gives
+degree \(s\), so this one fixed alphabet realizes the uniform lower
+bound.
+\end{proof}
+
+\paragraph*{A simpler range index for a small alphabet.}
+The short-vector argument works for prefixes and suffixes as well,
+since those intervals are nested. Consequently at a node of size
+\(m\) the three catalogs have \(O_s(m^{s/(s+1)})\) entries, also
+when retaining negative prices. At successive dyadic levels the
+total is bounded by \(O_s(n\sum_{j\ge0}2^{-j/(s+1)})=O_s(n)\).
+Merge child catalogs by~\eqref{eq:join}. The crossing catalog is
+obtained by sweeping the two ordered lists of changes, then the
+competing lines can be merged by length and scanned for the upper
+hull. A standard fractional cascade over this explicit hierarchy
+gives \(O(\lgp)\) query time with linear construction and space.
+
+\subsection{Finite and growing alphabets}
+
+We record two refinements as separate conjectured bounds in this
+revision. Their longer arguments are outside the proof of
+Theorem~\ref{thm:alpha}. For a fixed alphabet with two or more
+letters and \(M>0\), let \(P\) maximize the count for prefixes
+only, and \(N\) for free intervals with one nested choice of
+witnesses for all open pieces. For each attainable mean
+\(0<\gamma<M\) let \(h\) be its shortest realization length and
+\(e=1\) if every shortest realization uses exactly one nonmaximum
+letter, with \(e=0\) otherwise. Sort the distinct means by increasing
+\((h,e)\). Write \(C_j=\sum_{i\le j}h_i\) and
+\(R_j=\max(\{2\}\cup\{h_i-2+e_i:i\le j\})\).
+For \(n\ge2\) the proposed formulas are
+\[
+ P=2+\max\{j:2+C_j\le n\},\qquad
+ N=2+\max\{j:R_j+C_j\le n\}.
+\]
+The prefix formula follows directly. Each new prefix appends a block
+of a distinct positive mean. The initial letter and a change of mean
+\(M\) cost one each. Take the cheapest other changes and use the
+sorted-block construction, absorbing any padding at \(M\).
+The proposed nested correction gives \(P-1\le N\le P\).
+For example, for \(\{0,1\}\) and \(n=18\) the five cheapest lengths
+\(2,3,3,4,4\) fit the prefix budget but the final correction gives
+\(N=6\) versus \(P=7\). The unrestricted problem can differ on
+alphabets with gaps. An enumerated example on 712 integer letters
+has 1,858 open pieces in 6,662 positions, against a nested upper
+bound of 1,833. The example and the nested correction require
+separate verification before use as finite extremal theorems.
+
+For a growing alphabet the constants in Theorem~\ref{thm:alpha}
+cannot be assumed uniform. Give an item of size \(j\) cost \(j\)
+and supply \(\binom{s+j-1}{j}-s\mathbf1_{\{j=2\}}\) such items.
+Let \(B\) be the largest number bought with budget \(n\), taking
+the cheapest first. The proposed estimate for each maximum over
+alphabets of size at most \(s\), including the nested and prefix
+variants, is \(B+O(1+B/s^2)\) for \(s\ge5\).
+Removing the pure doubles reflects strict concavity. Equal-slope
+chords with different endpoints must be nested strictly at both ends
+in length coordinates. Spans one and two cannot therefore both use
+the same pure-letter slope. The estimate predicts a limiting fraction
+\(1/h\) when \(s^{h-1}=o(n)\) and \(n=o(s^h)\) for fixed \(h\).
+

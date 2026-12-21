@@ -1,0 +1,71 @@
+\section{Search time in the window length}\label{sec:localnew}
+\begin{theorem}[Local search]\label{thm:localnew}
+Theorem~\ref{thm:linear} and Lemma~\ref{lem:contain} also hold with
+\(O(\log(k+1))\) worst-case time on a window of \(k\) leaves.
+\end{theorem}
+
+In the preceding construction a short query can still require a
+search at the root. We change the merge tree so the search can
+start near the endpoints. This proof uses the same exception lists and
+the same rules for clipping. It has a separate accounting argument.
+
+\subsection{Assign chains to physical dyadic splits}
+
+Use a complete balanced binary tree on the original leaf positions, padded at the right to the next power of two. No labels belong to the padding. We call this tree physical, and the supplied laminar tree source. Assign each source node \(J\) to the physical LCA of its first and last leaf. Singletons go to their own leaves. For an internal physical cell \(v\) of span \(m\) with seam \(q\) between its two halves, its assigned labels are precisely the source intervals inside \(v\) strictly straddling \(q\). These form a nested chain \(J_1\supset\cdots\supset J_t\). Consecutive members are parent and child in the source: any intervening ancestor would also lie inside \(v\) and straddle \(q\). A physical cell may receive no labels.
+
+The assignment is linear. For example, tabulate the splitting seam for every two distinct positions in a power-of-two block of size \(B=2^{\lceil\log_2(n)/2\rceil}\). Fill the two off-diagonal rectangles at each dyadic split recursively. Each pair is filled once. Tabulate the high and low parts of all input positions in base \(B\) by counting. Distinct high parts use the same seam table on the block indices, scaled by \(B\). Equal ones use the low parts translated by the block start. This is the physical split of a binary tree with the same right padding, even if the enclosing square has an unused top half. Store the node at each seam. Append labels in source preorder. This argument avoids assuming constant-time bit scans or integer division.
+
+For the chain at \(v\), in decreasing size order give item \(i<t\) weight
+
+\[w_i=|J_i|-|J_{i+1}|=|Q_i|,\]
+
+where \(Q_i\) is the other source child of \(J_i\). Give the last item weight \(|J_t|\). Build a weighted median tree \(C_v\) on this list, isolating the weighted median as its own child and recursing on the two open sides. Every non-median child has at most half the weight of the current list. The depth of item \(i\) is \(O(1+\log(|J_1|/w_i))\). For completeness the construction takes linear time in the list length, not its total weight: compute prefix sums and find the first halfway point by doubling probes from both ends and binary refinement from the end that succeeds first. For a split with \(a,b\) items on either side the search costs \(O(1+\log(1+\min(a,b)))\). The smaller child lists in each dyadic length band are disjoint since the next smaller child on any path at least halves. Summation over the bands is linear.
+
+Each physical cell now has two child cells and a third child \(C_v\) if not empty. Implement ternary merges with binary connectors. Each source label occurs once. Subtrees can be empty. Store complete aggregate eligibility tests: physical endpoints for each cell, largest and smallest intervals for a chain range. Use the change-only cascade and overlay on this tree. The key accounting change and the local entry operation follow.
+
+\subsection{The new linear charge}
+
+The \(C_v\) merges are separated by size, so cost constant per join plus permanently deleted lines. Convert the one surviving chain hull per occupied cell to a dyadic trie on lengths \(1,\ldots,m\). Use the initial trie bound on all the chain lengths, including any deleted ones, since a subset can only use fewer trie cells. In contrast to the first construction, the gaps \(|Q_i|\) need not be light children. There are two cases.
+
+\begin{itemize}
+\tightlist
+\item
+  If the removed \(Q_i\) is no larger than the continuing child, the usual smaller-child charge gives \(\sum\log(1+|Q_i|)=O(n)\) over all cells. These are distinct source edges and same-band smaller children are disjoint.
+\item
+  Otherwise \(|J_{i+1}|<|J_i|/2\). There are at most \(\log_2 m\) such steps in this cell even with arbitrary small removals in between. The cost is \(O(1+\log^2 m)\) including the initial path. Across physical cells the sum is \(O(n)\) by \(\sum_{h\ge 0}(1+h^2)2^{-h}<\infty\).
+\end{itemize}
+
+Combining the two physical children and \(C_v\) needs only a constant number of trie overlays. Domain padding at physical edges costs constant per edge. In an overlay each nonempty collision consumes one live trie cell, and every convexity pop consumes a live line. Record deleted lines and every created bridge contact, including parallel collisions. Lazy endpoint clipping, grouping touched records by bounded integer keys, and fractionally cascading the resulting exception lists are exactly the operations of the preceding section. The total construction work, exception records and peak words are linear. There is no separate trie at every prefix of a chain.
+
+\subsection{Entering a small cell without a global search}
+
+For each physical cell keep a pointer to its then-current trie. Freeze just its trie records, not its linked lists. In the destructive overlay, make a fresh constant-size record whenever the child pointers or first and last surviving labels of a participating cell would change. This includes the child-root clips: a participating split or join changes only a constant number of such roots, not an entire descending path. Save the two inside contacts across a live split, or equivalently the last and first labels of the two joined child records. Old records refer to immutable label data. Hull-list arrows are still used destructively and are not read by a query. The collision potential counts only the live records in the computation, not the snapshots: each collision reduces that live count, allocating \(O(1)\) snapshot words. Thus all versions together cost linear work and words.
+
+A saved trie at span \(m\) gives its complete winner in \(O(1+\log m)\) without storing a complete list at that cell. Carry the surviving first and last labels down the trie. If both are in one half descend there with the same endpoints. If they straddle the split the stored inside contacts are still live, since inherited clips only trim ends. Compare their two scores, preferring the shorter line on equality. On a strict concave chain, if the left contact wins, no point in the right half can do better: all later secants have smaller slope. The symmetric statement uses a strict win on the right. Continue in the chosen half with the corresponding clipped endpoints. Stop at the unique length. Parallel tie resolution was done at construction. This is a single path, not a search through the changed cells.
+
+Independently binary-search the augmented fractional-cascade catalog at the entered cell. Its length is \(O(m)\): at each depth below it the nonempty merge subtrees have disjoint label sets of total size at most \(2m-1\). Each original exception envelope has at most its own subtree's number of labels after grouping. Every promotion keeps at most half, so the sum is bounded by a geometric series. From the recovered complete winner and augmented rank, every next child costs constant time as before. Neither search consults a larger physical ancestor.
+
+For directional maximum and minimum over a subrange of prefix vertices the construction is simpler. Use a separate physical tree in vertex order and only separated merges. Save the inside bridge contacts at each merge. Their score comparison selects the child containing the winner, and its own complete winner must agree. Search initially down one path and binary-search the local cascade as above. This is a specialized application of classical subpath hull ideas. See Wang~\cite{wang}.
+
+\subsection{One seam can be much larger than the window}
+
+For a query \([l,r)\) let \(b\) be the least power of two at least \(k=r-l\). The interval meets at most two aligned \(b\)-cells, found from its end leaves by \(O(1+\log k)\) parent steps. Enter each using the local entry procedure. In a fully included physical node accept the complete winner and stop. Skip disjoint cells. In a partial cell visit the physical children and test its chain. In \(C_v\) accept a complete range if its largest interval is contained, skip if its smallest is not. Otherwise descend. The trigger for descent is a boundary transition \(J_i\) not contained, \(J_{i+1}\) contained. The visited chain nodes lie on the weighted path to \(i\) and its siblings, regardless of the depth of \(i+1\).
+
+There are \(O(1+\log k)\) physical calls, since partial cells contain one of the window boundaries. Why do the attached searches not square this bound? At a mixed chain one of the excluded neighbors \(l-1,r\) lies in \(Q_i\) (ignore nonexistent neighbors). Charge the search to one such neighbor. For each fixed neighbor the charged physical cells lie on one path. A later charged chain's transition node is a source descendant of the earlier \(J_i\), because both contain that same leaf and assignment to physical LCAs respects inclusion. More precisely its entire top interval is inside the earlier \(Q_i\): the later chain top contains the neighbor, cannot contain \(J_i\) because it is assigned strictly below the earlier physical cell, and cannot lie in \(J_{i+1}\). Hence \[\sum_{\text{one neighbor}}\log\frac{|J_1|}{|Q_i|}\le \log b.\] This gives a telescoping bound even on a source comb. The additive charges are covered by the physical calls.
+
+A contained label not yet examined must straddle the seam between the two \(b\)-cells, if there are two. Every such label belongs to the one chain at the LCA of their adjacent leaves. That physical cell can span the entire array even for two items. Do not enter its cascade. Instead, for each chain prepare the following independent finger index in linear time in the number of its labels:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Store its labels in increasing size. For every chunk of ranks \([2^j,2^{j+1})\) (one-based, last possibly truncated), build the separated balanced change-cascade index of the preceding section on this chunk, with its complete root. Also store the explicit complete hull of all ranks before this chunk. These prefix hulls together cost linear work and words by direct scans of geometrically increasing prefixes.
+\item
+  The valid labels are a prefix of length \(t\le k\) because the intervals are nested with distinct positive integer sizes. Locate its end by doubling from the first rank followed by binary search, testing both endpoints. A zero prefix takes constant work. Otherwise search the complete preceding hull of the chunk containing \(t\) and the prefix through \(t\) inside that one chunk. Both take \(O(1+\log k)\) even if the queried seam itself is enormous.
+\end{enumerate}
+
+Summing over the two local entries and the seam yields \(O(\log(k+1))\) worst-case time. The seam is located by its stored physical node, not by climbing to a global root. Empty and one-label chains require only constant work. The construction preserves arbitrary nonadditive source labels.
+
+\subsection{Reduction, lower bound and scope}
+
+Use the linear peel constructor for the source tree and put the raw sum of each source interval on its label. The drawdown reduction uses a constant number of directional and contained-node queries, each spanning at most \(k+1\) vertices or \(k\) items. It returns the required score and endpoints. Under bounded-branch comparison queries the logarithmic dependence cannot improve in general: even a decreasing positive word of length \(k\) realizes \(k\) different uniquely optimal prefixes at prices between adjacent values or below the smallest. With an unstructured real input, ignoring an entry during construction on an all-zero input cannot distinguish a spike there. More precisely, even if the query may also inspect input cells, a whole-array query at zero must together with construction read every entry in the worst case. These arguments do not assert general lower bounds with arbitrary digit operations.

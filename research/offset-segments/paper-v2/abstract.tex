@@ -1,0 +1,17 @@
+Given an array of real numbers, a query chooses a window and subtracts
+a price from every entry. We return a nonempty interval of maximum
+adjusted sum, breaking ties by shorter length and then earlier start.
+The answer may be negative. Our first index uses linear space including
+workspace, takes \(O(n\log(n+1))\) time to build and answers in
+\(O(\log(n+1))\) worst-case time. Lean checks the answer and a charged
+cost model for this construction under explicit primitive contracts.
+We give a second construction with deterministic linear time and space.
+It places the internal candidates for every window in one binary tree
+and stores the lines needed to recover each child's winner.
+A further variant reduces query time to \(O(\log(k+1))\) for a window of
+\(k\) entries. These constructions assume exact arithmetic and indexed
+access to short integers. They use unit durations. For one array over
+at most \(s\ge2\) fixed real symbols, we also prove that the maximum
+number of pairwise incompatible nonnegative prices is
+\(\Theta_s(n^{s/(s+1)})\). For a prescribed alphabet, rational
+dependencies can reduce the exponent.
