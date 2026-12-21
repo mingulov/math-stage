@@ -85,3 +85,16 @@ hybrid-full: build/hybrid-test
 	build/hybrid-test --full
 
 check: contest-check range-check native-check range-baselines-check hybrid-check
+
+PEEL_GEOMETRY = tests/peel_geometry.cpp range/peel_geometry.hpp range/index.hpp range/packed_bits.hpp
+build/peel-geometry: $(PEEL_GEOMETRY) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/peel-geometry-san: $(PEEL_GEOMETRY) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+.PHONY: peel-geometry-check peel-geometry-sanitize
+peel-geometry-check: build/peel-geometry
+	build/peel-geometry
+peel-geometry-sanitize: build/peel-geometry-san
+	build/peel-geometry-san
+check: peel-geometry-check
+sanitize: peel-geometry-sanitize
