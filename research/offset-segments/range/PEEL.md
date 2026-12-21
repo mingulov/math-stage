@@ -37,3 +37,28 @@ inclusive extremal vertices and verify every returned tangent's
 attainment and both inequalities on every vertex. They cover all ternary
 arrays through length six, flat and monotone paths, alternating 32-bit
 limits, near-capacity boundaries and extreme rational prices.
+
+## Complete candidate tree
+
+`peel_tree.hpp` constructs all 2n−1 ordered nodes from the raw input.
+Every internal node has both child IDs, its attaining cut, the peeled side and
+an exact critical slope; each leaf contains one actual item. The structure
+does not store a table of cut answers for every possible interval.
+Implementation follows the two-slab recursion in the paper. A successful
+trace moves between levels by four pointers and a tail splice, never by
+copying its elements; a failed test rechecks until its first invalid record,
+corrects the split on the omitted middle, and leaves descendants to the top
+driver. Unbalanced output uses an explicit stack. The O(n) construction
+bound comes from the scale and failure accounting in the manuscript, not
+from timing. Node and trace counts, comparisons, probes, splices and failed
+validations are exposed separately. The heap counter is a conservative
+capacity bound, excluding allocator metadata, input, and machine stack;
+it is not a measured process peak.
+
+Run `make peel-tree-check`. The independent checker validates every internal
+cut against both literal boundary averages on every interior vertex and
+checks the entire ordered tree. The 3,384-array panel includes all ternary
+arrays through length seven, adversarial combs and sizes around 32, 128 and
+2,048 (the first three top-level thresholds). The exhaustive certificate
+scan is test-only. This component constructs the candidates; it does not by
+itself provide a logarithmic-time query.

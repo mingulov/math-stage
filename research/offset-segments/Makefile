@@ -98,3 +98,16 @@ peel-geometry-sanitize: build/peel-geometry-san
 	build/peel-geometry-san
 check: peel-geometry-check
 sanitize: peel-geometry-sanitize
+
+PEEL_TREE = tests/peel_tree.cpp range/peel_tree.hpp range/peel_geometry.hpp range/index.hpp range/packed_bits.hpp
+build/peel-tree: $(PEEL_TREE) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/peel-tree-san: $(PEEL_TREE) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+.PHONY: peel-tree-check peel-tree-sanitize
+peel-tree-check: build/peel-tree
+	build/peel-tree
+peel-tree-sanitize: build/peel-tree-san
+	build/peel-tree-san
+check: peel-tree-check
+sanitize: peel-tree-sanitize
