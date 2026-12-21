@@ -1,0 +1,232 @@
+\section{Weighted items and the arithmetic model}\label{sec:weighted}
+
+Two questions require different algorithms. One asks for the best
+nonempty interval on any window of indivisible items of positive
+duration and arbitrary mass. The other, in
+Jo and K\"oppl~\cite[Theorem~25 and Section~7]{extendedtwo}, fixes
+one word of \(z\) runs and asks for a shortest positive optimum,
+returning the empty answer if every score is nonpositive.
+
+\subsection{Windows and independent lines}
+The tree in Lemma~\ref{lem:peel} also gives an alternative reduction
+for the first question. Assign a pivot item to each leaf and inherit
+the preferred child's pivot at each internal node. Bucket the
+\(2z-1\) lines by pivot. Then a middle piece \([e,s)\) needs one
+range maximum on the lines with pivot in that piece.
+
+Associate each node with its line of raw mass minus price times duration. All leaves there occur, and by completeness so does the true winner. Many competitors are not contained, including ancestors extending on both sides. Nevertheless:
+
+Claim. The selected interval \(J\) is contained in \([e,s)\).
+
+A leaf is immediate. Otherwise \(\alpha<\lambda_J\), since at or above its threshold the preferred child with the same pivot beats it. The chain of preferred descendants therefore has all internal thresholds strictly above the price by the preferred-child property in Section~\ref{sec:peel}. In particular \(J\) is strictly internally positive.
+
+Write \(J=[a,b)\) and its pivot \(j\). If \(a<e\) and \(b\le s\), then \(F_e\ge F_b\) contradicts the strict interior inequalities at \(e\) since \(e\le j<b\). If \(b>s\) and \(a\ge e\), use \(F_s\le F_a\) in the same way. This leaves the important case \(a<e<s<b\). Follow the preferred children, keeping the pivot. As long as a node contains \([e,s)\), a prefix peel at \(t>e\) has \(t\le j<s\) and the strict strip inequality forces \(F_t<F_s\), contradicting the drawdown. A suffix peel at \(t<s\) has \(e\le j<t\) and forces \(F_t>F_e\). So each preferred child still contains the entire drawdown. The last leaf cannot contain it unless it equals the drawdown itself. But that leaf has strictly positive score, since its parent retained it strictly below the parent's threshold. The drawdown has nonpositive total score. Contradiction.
+
+Consequently one window maximum on the pivot-sorted list gives the exact canonical answer. If the independent-line primitive resolves parallel equal lines by earlier position in its own list, this is correct: two distinct tree intervals of equal duration cannot nest, hence are disjoint, and their pivots order their starts. 
+
+The reduction also works in reverse. For ordered lines
+\(y_i-\alpha x_i\) set \(C=1+\max_i(|x_i|+|y_i|)\) and \(B=3C+1\).
+Make two blocks with signs \(u=\pm1\), giving item \(i\) duration
+\(C+x_i+u y_i>0\) and mass \(B+y_i\). Between consecutive items
+insert a unit item of mass \(-(4nB+1)\). Query in the block with
+\(u\alpha\ge0\) at \(\beta=\alpha/(1+u\alpha)\). Ordinary scores are
+\[
+ B-\beta C+(y_i-\alpha x_i)/(1+u\alpha).
+\]
+They lie between zero and \(2B\), so no separator can participate.
+On a tie the duration difference is \((1+u\alpha)\Delta x\).
+Thus the winner preserves the line order including ties.
+
+A separate proposed weighted construction uses \(O(z\log(z+1))\)
+time, \(O(z)\) peak words and \(O(\log(k+1))\) time for \(k\)
+aligned items. Its starting observation is that the latest running
+minimum of \(F\) changes at vertex \(j\) exactly when
+\[
+ \alpha\ \ge\ \max_{i<j}(Y_j-Y_i)/(X_j-X_i).
+\]
+The partition into consecutive periods with a common running minimum
+therefore only splits as price increases. In a complete period the
+earliest highest vertex gives the best positive endpoint. When a
+period splits, the peak of any new piece retaining the old peak can
+only move left. This controls the number of complete candidates.
+Additional indexing is needed for partial periods. The full data
+structure and its packed routing proof are separate work. In a
+run-length encoding, finding the two boundary runs and treating
+their clipped parts separately gives a target of \(O(\log(z+1))\)
+for arbitrary expanded windows, assuming expanded positions fit
+the stated arithmetic model.
+
+\input{comparison}
+
+\subsection{One fixed word}
+For the positive problem all endpoints may be placed on run
+boundaries. A shortest positive answer takes a profitable end run
+in full and omits any zero-gain end. Use the fixed-block path
+construction with duration in place of length when computing
+densities. The component argument uses only additivity and positive
+duration. If the total integer duration is \(z^{O(1)}\) and digits
+are accessible, radix-sort the \(O(z)\) candidate durations, retain
+the highest line per duration, and scan the hull with the empty
+line included. This takes linear time and words and gives
+logarithmic queries. Equality with zero returns the empty answer.
+
+The following separate lower-bound argument permits unbounded
+integer magnitudes while restricting access to their digits. It is
+conditional on the stated integer-input computation-tree theorem.
+We give details because a lower bound for explicitly sorting all
+changes alone would not exclude a faster implicit query index.
+The proposed conclusion is \(\Omega(z\log z)\) preprocessing for
+\(O(\log z)\) worst-case queries, even for binary run values and
+width ratio at most \(1+1/h\), for each prescribed integer \(h=h(z)\ge1\).
+It does not cover a native word width that grows with the expanded
+length at a fixed run count.
+
+\subsection{A balanced binary construction}
+
+Fix an integer \(h\ge1\) and \(z\ge4\), \(k=\lfloor z/4\rfloor\) and \(1\le q\le k\). In coordinates \((L,t_1,\dots,t_k)\) consider the open cone \[ L>0,\qquad 0<t_i<L,\qquad (q+1)t_i\ne jL\quad(1\le j\le q). \] Its \((q+1)^k\) connected components of positive volume are the choices of one open slope gap per coordinate. The cone is scale invariant. Rational points are dense in it and in its complement by the rational linear inequalities and hyperplanes. Yao~\cite{yao} gives an algebraic computation tree lower bound \(\Omega(\log_2\widehat\beta-2(k+1))\) for membership on integer inputs under these hypotheses, where \(\widehat\beta\) counts nonzero-measure components. This is an imported theorem, not reproved here. A real-input component theorem alone is insufficient.
+
+Reject violations of the outer strict bounds directly. Write \(B=2048h^2L^2\), \(R=B/h\). For each \(t=t_i\) the four runs are \(1^A0^G1^A0^S\) with \[
+ A=B+R/2+(32h+4)Lt-t^2,\quad
+ G=B+2(32h-4)Lt+2t^2,\quad
+ S=B+R-128hLt.
+\] Pad with at most three alternating width-\(B\) runs starting with one. A block length is \(4B+2R\). The first three runs, the island, have length \(3B+R+128hLt\) and mass \(2A\). Direct substitution gives \(A\in[B+R/2,B+17R/32]\), \(G\in[B,B+R/32]\), \(S\in[B+15R/16,B+R]\).
+
+For \(\alpha\in(1/2+1/(32h),1/2+1/(16h))\), each island beats any single one-run by at least \(R/16\), since \[
+ (1-\alpha)(B+15R/32)-\alpha(B+R/32)\ge R/16.
+\] Any separator cost exceeds every island profit by at least \(R/16\), since \[ 2(1-\alpha)(B+17R/32)-\alpha(2B+15R/16)\le-R/16. \] These are worst-endpoint inequalities, using \(R\le B\). An optimum must take positive one-runs at its ends in full and omit negative zero endpoints. The padding contributes at most one one-run profit. A segment crossing a separator cannot be best. Thus all optimum intervals are entire islands, not merely that one such representative exists.
+
+Take the fixed prices \[ \alpha_j=\frac{(32h+4)(q+1)-2j}{64h(q+1)},\quad c_j=\frac{jL}{q+1} . \] The price band is strict even at the first and last test. The island of \(t\) scores \[ T_j-2(t-c_j)^2,\qquad
+ T_j=2B+R-\alpha_j(3B+R)+2c_j^2 . \] Every maximizer therefore minimizes the absolute residual, including on ties. The target values are positive. Empty versus nonempty, ordinary expanded versus aligned endpoints, and earliest versus arbitrary shortest have no effect on these tests. If only run indices are given, dispatch to the corresponding \(t_i\) by a binary comparison tree.
+
+\subsection{Access through computed addresses}
+
+\paragraph*{Machine.}
+Fix \(z\). Allow registers with arbitrary real constants and exact \(+,-,\times,/\), comparisons and signs, bounded-arity operations per step, and direct read/write at arbitrary algebraically computed integer addresses. Even real addresses tested solely by equality against previously initialized locations are harmless. Memory is default-zero off a finite initialization. Arbitrary finite nonuniform tables fixed for \(z\) are allowed. Also allow a short-word part of any finite width fixed by \(z\), with arbitrary operations on its words, selectable finite control and conversion into exact registers. The reverse conversion is allowed when the exact number already equals a valid short word, with no change. Tests of the validity of such a conversion against a finite set are also harmless.
+
+No floor, radix access, hashing by extracted bits, bit reinterpretation, rounding, division with integer truncation, or arbitrary reduction modulo a short word from the unbounded input numbers. Ordinary discrete indices can use shifts, masks and tables. No branching to an infinite instruction set. The time bounds are deterministic worst case, uniform over all magnitudes at fixed \(z\). A word width growing with \(\log N\) at fixed \(z\) is not a finite alphabet in this sense. Those distinctions separate the theorem from a native word-RAM barrier.
+
+\paragraph*{Finite exceptional set.}
+For a fixed preprocessing and \(q\)-query bound unroll the machine for at most that many steps on the above gadget, using formal variables \(y=(L',t_1',\ldots,t_k')\) in place of \(L,t\). Use only the fixed prices, independent of \(y\). On a symbolic branch each exact register is a rational function of \(y\), since prior test outcomes, finite words and selected addresses determine all previous loads. For direct addressing keep a finite dictionary of formal addresses, including all initial nondefault cells and input locations. Retrieve the most recent matching value using identity of rational functions. If none matches return zero. This costs nothing in the nonuniform algebraic tree: it chooses which earlier arithmetic node's value to reuse, not a search computed at run time.
+
+For every pair of formal addresses compared, include in a finite exceptional list the numerator of their difference if it is nonzero. Likewise exclude nonzero denominator polynomials. For exact-to-short conversion of a nonconstant expression, exclude coincidences with every word in the finite target set. An identically constant conversion is determined already. An attempted guaranteed-valid conversion with no possible symbolic output can stop that branch arbitrarily. It cannot occur off the exceptional set on a legal computation. An identically zero divisor similarly cannot be used for division on a legal path. Unroll all sign branches, stopping at the time cap. There are finitely many nonzero real polynomials to avoid. Thus outside their zero sets, on legal inputs, this algebraic tree simulates all accesses and finite-word operations at no added depth. The numbers of paths, polynomials and real constants may be enormous. There is no claim of efficient uniform compilation.
+
+\paragraph*{One safe integral residue class.}
+There exist an integer vector \(b\) and arbitrarily large integers \(M\) such that \[ y=Mx+b\quad\text{avoids all exceptional sets for every }x\in\mathbb Z^{k+1}. \] To see this multiply all listed nonzero polynomials (empty product 1). Take a rational basis for the span of its finitely many real coefficients. One nonzero rational-coordinate polynomial, cleared of denominators, gives \(F\in\mathbb Z[y]\) such that a zero of the product at an integer point implies \(F=0\) there. Choose \(b\) with \(F(b)\ne0\). A nonzero polynomial cannot vanish on the entire integer grid. For every \(M>|F(b)|\), \(F(Mx+b)\equiv F(b)\not\equiv0\bmod M\). Nothing requires rational machine constants.
+
+Merely using large generic integer inputs would not suffice. For example direct sparse addressing can find duplicate integer keys in linear time. The collision paths are then exactly what matters. Instead perturb the hard decision robustly.
+
+\paragraph*{Robust decoder.}
+Choose \(M\) still larger so that the outer inequalities on legal integer \(x\) imply the same strict inequalities on \(y=Mx+b\), and \[
+ |(q+1)b_i-jb_0|<M/4
+\] for all \(i,j\). Interpret \(x=(L,t_1,\ldots,t_k)\) as the original integer membership input. On the new gadget, with \(L',t_i'\) taken from \(y\), every original exact hit satisfies \(|(q+1)t_i'-jL'|<M/4\). Every miss gives \(>3M/4\). Thus at the fixed price \(\alpha_j\) the perturbed optimum is \[
+ > T_j' - \frac{M^2}{2(q+1)^2}
+\] if and only if the original test has a hit. Here \(T_j'\) is evaluated at \(L'\). The same test is possible from a returned island label by checking the absolute residual against \(M/2\), or directly from its expanded length \(W\) by \[
+ |(q+1)(W-3B'-R')-128h j(L')^2|<64hL'M.
+\] All nearest ties have the same absolute residual. The congruence class was chosen before these final comparisons, which are executed in the deciding algebraic tree, not given to the oracle. In particular \(M,b\) do not feed back into the symbolic dictionary in any other way than through \(y\).
+
+Consequently a preprocessing cost \(P\) and per-query cost \(Q\) would yield an ordinary algebraic computation tree for the original integer cone of cost \(O(P+qQ+z+q\log(z+1))\). There is no factor of \(\log z\) per indirect load. By Yao, \[ P+qQ\ \ge\ c z\log_2(q+1)-C(z+q\log_2(z+1)). \] At \(q\asymp\sqrt z\), logarithmic queries force \(\Omega(z\log z)\) preprocessing. More generally if \(Q=o(z)\) along a subsequence, take \(q=\lfloor z/(Q+\log(z+1))\rfloor\) there. \(q\to\infty\), eventually \(q\le k\), so the bound contradicts \(P=O(z)\). The same argument for a single combined batch uses the batch cost instead of \(qQ\). The parts about expanded or run endpoints use the actual returned witnesses, not a fictitious access to their scores.
+\section{Related variants and remaining questions}\label{sec:survey}
+
+The following bounds summarize separate research drafts. We state
+their assumptions to distinguish them from the proved results of the
+main text. This appendix gives no complete proofs or formal
+certification for them. The parameters below count items or runs,
+except where we explicitly use expanded positions.
+
+\paragraph*{Structured durations.}
+For a single positive oracle the candidate construction is linear
+when the durations belong to a fixed palette of \(d\) values.
+An interval duration then has a count vector in \(d\) dimensions.
+With \(r\) exceptional durations the proposed bound becomes
+\(O_d(z+r\log(r+1))\). A different sufficient condition for arbitrary
+windows is that the pairs of item counts and true durations at tree
+nodes can be partitioned into a bounded number of coordinatewise
+nondecreasing chains. Examples include bounded-period schedules
+of fixed types. Positive real durations remain allowed in this
+setting.
+
+For binary run values and monotone widths the proposed construction
+is linear even for expanded windows. The binary lower bound in
+Appendix~\ref{sec:weighted} uses unordered widths. A separate ternary
+construction with values \(0,1,2\) proposes an
+\(\Omega_c(z\log\log z)\) lower bound for logarithmic positive queries,
+even on strictly increasing integer widths of ratio at most
+\(1+(\log z)^{-c}\) for fixed \(c>0\). The matching upper result
+concerns the explicit separating family only. The lower bound uses
+restricted arithmetic. In particular it leaves open the case of
+unrestricted native operations on words as wide as the expanded
+positions. Giving products and integer quotients of unbounded bit
+length unit cost changes the problem again.
+
+\paragraph*{Rate order and ties.}
+Let \(A\) denote the mean absolute change between adjacent ranks of
+mass divided by duration. For arbitrary signed weighted windows one
+proposal uses \(O(z[1+\log(1+A)])\) construction time, linear peak
+space and logarithmic queries. Another treats \(r\) arbitrary outliers
+from a monotone rate subsequence. In particular the proposed bound is
+linear for \(r=O(z/\log(z+1))\). The extensions to tied answers count
+and select intervals of indivisible items. Selection among \emph{all}
+expanded positions calls for additional care. On one zero-gain run
+of length \(N\) the first \(j\) starts contribute
+\(j(2N-j+1)/2\) pairs. Inverting this count is an integer square-root
+problem. Three runs already allow an analogous quotient problem
+when intervals form a rectangular family. These issues do not arise
+for the shortest canonical witness.
+
+\paragraph*{Repeated queries on one word.}
+For a sorted batch of \(s\) prices with only \(h\) different canonical
+winners the proposed whole-word bound is
+\(O(z\log(h+1)+s)\). Each winning line is active on an interval.
+Against a competitor it imposes a half-line inequality, with the
+endpoint assigned by the tie rule. The intersection therefore gives
+a certificate for every later price in that interval.
+An online version discovers only the visited cells. Its guarantees
+are amortized and a first unseen answer can cost linear time.
+
+\paragraph*{Bounded integers and compression.}
+For polynomial integer masses and durations and polynomial-size
+rational prices, a separate word-RAM proposal gives
+\(O(1+\log(k+1)/\log\log z)\) queries after \(O(z\log(z+1))\)
+construction with linear peak words. Locating the end runs is an
+additional operation on expanded input. For ordinary integer entries
+in \([0,W]\), \(1\le W=o(\log n/\log\log n)\), a packed variant
+targets \(n\log_2(W+1)+o(n\log(W+1))\) peak bits and
+\(O(\log\log n)\) queries at polynomial-size rational prices.
+Exact arbitrary real prices retain the comparison search.
+
+A different question supplies the whole scalar score function in
+advance. Its slopes give the lengths but can hide the locations.
+The proposed worst-case number of extra bits for all canonical
+starts on \([0,W]\) is
+\(\Theta(\min\{n,(Wn^2)^{1/3}\})\). Even observing a single marked
+position can leave \(\Theta(n^{2/3})\) bits of ambiguity for binary
+words. For arbitrary reals, one fixed scalar envelope can support a
+proposed maximum of \(2^{\lfloor n/2\rfloor}+(n\bmod 2)\)
+different membership functions of one position for \(n\ge2\).
+The statement concerns possible functions across words. For a single
+word, the number of changes at one position as the price moves is
+at most \(\lfloor n/2\rfloor\) in the corresponding proposal.
+
+\paragraph*{Further query types.}
+For fixed admissible lengths \(L,\ldots,U\), a proposed unit index
+takes linear construction and peak space and answers on a window of
+\(k\ge L\) items in \(O(\log(k-L+2))\) time before output.
+Allowing the bounds to change at query time leads to a different
+trade-off with \(O(n^2/t)\) words and \(O(t)\) time for
+\(t\ge\log n\). Dynamic real arrays admit a proposed block method
+with \(O(B+\log n)\) time for signed affine changes, reversals or
+moves and \(O(\log n+k/B)\) time for queries, plus output. A separate
+binary result targets \(O(n^{2/5})\) operations and \(n+o(n)\) bits.
+
+For a concatenation grammar of size \(g\) and expanded length at most
+\(N\), a proposed maximum number of exposed lengths is
+\(\Theta(\min\{N,g^{3/2},g^{2/3}N^{1/3}\})\) over arbitrary real
+unit entries. The binary case under both budgets has a remaining
+gap. A complete whole-word profile can still miss a winner in a
+two-item window. For many selected runs with fixed switching fees,
+a separate total-variation construction targets \(O(\log n+t)\)
+ordered output for \(t\) runs and linear space. A simultaneous hard
+cap and varying common fee require quadratic space in the current
+proposal. These objectives require different answers from the
+single-interval problem in~\eqref{eq:order}.
+

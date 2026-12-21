@@ -1,0 +1,86 @@
+\subsection{Storing the word and the range index together}\label{sec:succinct}
+The distinction between retaining a word and retaining its score function
+matters for a range query. A query on one letter at price zero recovers
+the letter from the score. Thus the representation must distinguish
+all \(s^n\) words over a known alphabet of \(s\) distinct values.
+Jo and K\"oppl~\cite[Corollary~37]{extendedtwo} obtain an
+\(\Omega(n\log s)\)-bit bound even for suffix queries.
+
+\begin{proposition}[Fixed real alphabet]\label{prop:packedletters}
+Let \(s\ge2\) be fixed and the real alphabet known. In the exact model
+of Section~\ref{sec:intro}, the input and an index for arbitrary windows
+and all real prices together occupy
+\(n\log_2 s+o_s(n)\) bits. A query returns the canonical interval and
+its score in \(O_s(\log(n+1))\) time. The same representation supports
+prefix and suffix winners. Construction uses \(O_s(n)\) time and
+\(O_s(n)\) temporary words.
+\end{proposition}
+
+\begin{proof}
+Round the conceptual length up to a power of two \(N\), padding with
+one known symbol. Store only the original positions. Take \(b\) to be
+the largest power of two at most \(\log_2 n\), handling bounded sizes
+directly. Keep the explicit cascaded index above for dyadic spans
+\(m=b,2b,\ldots,N\). Stop promotion at the bottom of this retained
+tree. Scan the at most two partial boundary blocks of a window once,
+and use the tree on the remaining complete blocks. If the window
+lies in one block, scan just that window. Combine the ordered summaries
+by~\eqref{eq:join}. This never includes padding in the answer.
+
+For a span of size \(m\), encode the two endpoints of a candidate
+relative to the span and store its vector of symbol counts. Store
+the counts of the entire span as well. A finite change price is the
+difference between two raw sums divided by their length difference.
+Orient the denominator to be positive. Its numerator is represented
+by \(s\) signed count differences. Each coefficient and the denominator
+are bounded in absolute value by \(m\), including for a key promoted
+from a descendant. Mark the initial unbounded price by a flag.
+The known alphabet recovers a score or compares such a key with the
+query in \(O_s(1)\) time, without storing a real at each entry.
+
+Use the local ranks and child promotion ranks of
+Section~\ref{sec:cover} directly, keeping the rightmost position at
+an inclusive price. Promoting every second position of each child
+leaves at most one intervening unpromoted position to check, including
+at equal keys. All ranks are local and cost \(O_s(\log(m+1))\) bits
+per entry. Search once at the root and visit \(O(\log(n+1))\) nodes.
+The two scans take \(O(b)\) time.
+
+Put \(p=s/(s+1)\). The preceding frequency-vector proof gives capacity
+\(K(m)=O_s(m^p)\) for each local catalog, for all real prices.
+For example choose \(L=2^{\lceil(\log_2 m)/(s+1)\rceil}\) and
+\(K(m)=\min\{m,(L+1)^s+2L+2\lceil m/L\rceil\}\). The last two
+terms pay for leaves, branching nodes and long charges. At the bottom
+use augmented capacity \(A(b)=3K(b)\). Higher up,
+\(A(m)=3K(m)+A(m/2)\) suffices because each child contributes at most
+half its positions. Thus \(A(m)=O_s(m^p)\).
+
+Pack fixed-capacity slots consecutively at each level, with actual
+sizes in the slots. Level bases and layouts use \(O_s(\log^2(n+1))\)
+bits. A node's index in its level determines the bit address of its
+slot, so a separate word per node is unnecessary. A field spans a
+bounded number of words. The total additional space is
+\[
+ O_s\!\left(\sum_{m=b,2b,\ldots,N}(N/m)m^p\log(m+1)\right)
+ =O_s\!\left(n b^{-1/(s+1)}\log(b+1)\right)=o_s(n).
+\]
+Pack the word in groups of \(h=\lfloor(\log_s n)/2\rfloor\) letters
+as base-\(s\) integers. Each takes \(\lceil h\log_2 s\rceil\) bits.
+The last group and rounding cost \(O_s(\log n+n/h)=o_s(n)\) extra
+bits. A short table of powers and integer division extract a letter
+in constant time. Build the full hierarchy bottom up, using the
+linear total catalog size already proved, encode the retained levels,
+and discard the full hierarchy. The alphabet itself, if supplied
+separately, costs another \(s\) real cells.
+\end{proof}
+
+\paragraph*{A finite-scale question.}
+For a ternary alphabet \(\{0,p/q,1\}\), with coprime integers
+\(0<p<q\), a separate proposed uniform bound on the number of
+incompatible prices is
+\(\Theta(\min\{n^{3/4},q^{1/3}n^{2/3}\})\).
+The two terms meet at \(q=n^{1/4}\). A fixed rational alphabet
+and a family with denominators growing with \(n\) can therefore
+behave differently. The uniform estimate needs a separate lower
+bound on distinct block means. It does not follow from the
+fixed-alphabet constants of Theorem~\ref{thm:alpha}.

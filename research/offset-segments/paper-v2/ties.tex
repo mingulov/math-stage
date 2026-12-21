@@ -1,0 +1,247 @@
+\section{Counting and reporting tied intervals}\label{sec:ties}
+This appendix gives a proposed extension of Theorem~\ref{thm:localnew}.
+It uses the same unit durations and linear preprocessing. For a window
+of \(k\) items, the target times are \(O(\log(k+1))\) for counts, rank
+and selection, and \(O(\log(k+1)+K)\) to report \(K\) answers by start,
+then end. Choose all maximizers, all shortest maximizers, or all
+\emph{irreducible} maximizers. An irreducible pair has no proper
+nonempty prefix or suffix of adjusted sum zero. It need not be globally
+shortest. Jo and K\"oppl~\cite[Proposition~10]{extendedtwo} already give
+disjointness for irreducibles at one price. Their Corollary~11 gives
+\(O(\log^2 n)\) delay per irreducible answer. Our proposed reporting
+bound concerns total time for the requested list. A total bound alone
+does not establish the worst-case delay between successive outputs.
+
+The distinction matters on \((1,-1,1)\) at zero. The two outer
+singletons are shortest and irreducible. The full interval also
+maximizes the score. On \(k\) zeros there are \(k(k+1)/2\)
+maximizers, so a count uses a constant number of index words. An
+endpoint restriction below filters the original set of winners.
+
+\subsection{Add equality information without rebuilding the catalogs}
+
+At a physical merge, every line represents an original labeled leaf of the merge tree. The main hull remains strict, as in Section~\ref{sec:chron}. We need an aggregate over \emph{all} score ties, not just its canonical line. First consider an associative operation on constant-word descriptors with constant-time concatenation. A descriptor can carry an exact count and an immutable binary concatenation tree of the represented labels. Skip empty children, so traversing any nonempty represented list takes time linear in its size. Old versions may share structure. Our elementary payloads are:
+
+\begin{itemize}
+\tightlist
+\item
+  at each strict vertex, a bucket of all equal \((x,y)\) labels at this point, even when their tie priorities differ;
+\item
+  at each strict edge, a dormant bag of all other labels lying strictly between its vertices on the supported segment. They win only at this edge price. Save also its breakpoint and the full face descriptor, which is the concatenation of both endpoint buckets and the dormant bag.
+\end{itemize}
+
+The descriptor at a queried price is the winner's bucket on an open cell and the full face on a boundary. The shortest-score-tie descriptor is always the winning bucket. Parallel losers with smaller intercept can simply be discarded. When parallel bests tie concatenate their buckets, choosing the earliest representative for geometric purposes.
+
+\paragraph*{Separated stitch.}
+Suppose two hulls in strictly separated \(x\) ranges are joined, with final bridge \(uv\). The old tails removed by convexity are processed in the original work budget. Gather their removed vertex buckets and the disappearing incident edge bags. All their abscissae lie strictly between \(u.x\) and \(v.x\). A popped vertex bucket belongs on the new bridge exactly if its point lies on the bridge. An old dormant bag belongs there exactly if its old price is the new bridge price and its supporting height matches. Otherwise it can never win in this union. Test each gathered item once, using a temporary linked list if necessary. Endpoint buckets are of course not gathered as interior labels. The order within the bag does not matter for the general label query. For the directional hulls with strictly ordered abscissae, concatenate in increasing \(x\) order: reverse the left pop sequence and use the right pop sequence in order, including their intervening edges.
+
+\paragraph*{Persistent transfer with constant work per touch.}
+At the start of a binary merge the two input strict lists are the complete current child hulls. Record a child vertex's snapshot on its first touch in this merge, before changing its bucket or either incident edge. It contains its bucket and the at most two incident prices with their immutable full face descriptors. All edits touch their incident vertices before mutation: for a severed edge mark both old contacts, for a pop include the exposed neighbor before unlinking, for a new edge mark both contacts, and for a parallel merge mark both isolated vertices. Attribute each original vertex to its input child. A timestamp per surviving vertex suffices. No unchanged interior list is visited for this bookkeeping.
+
+The recorded child vertices are a superset of the exception set in the preceding merge construction. Group them by edge and \(x\) as before. When descending, the usual routed winner or exception winner determines the canonical child line. If that child line was touched, then it wins the exception list too. Use its original child snapshot, even if the winner could also have been routed from the parent. In comparing the exception candidate to the routed one use the representative line, with shortest and earliest priority. If they agree, prefer the child snapshot. If the winner was not touched and was routed, its bucket and incident data did not change, so the inherited descriptor is exact. A nonrouted child winner must have been touched. This is the reason merely attaching tie counts to the final parent vertex, with no override on a routed edge, would be insufficient.
+
+The exact price rank in every exception envelope still follows by the linear-size fractional cascade. Every snapshot and every constant-size concatenation above is charged to a collision, a pop, a separated merge or a label. The extra construction time and space are linear. Hence in each visited node of any containment or directional traversal the full tie descriptor is available in \(O(1)\) additional work after the root search.
+
+\subsection{What to store for local entry}
+
+Use the strict geometric computation of LOCAL-RANGE and first-touch overrides. A touched child's snapshot contains its exact parallel bucket and up to two incident strict edges, as they were before starting this merge. Mark a vertex before changing either incident edge or its bucket. On downward queries carry just the winner, its bucket and its full face at the actual price. A touched winning child uses its snapshot even if it also inherits the parent winner. If a routed winner is untouched its price-local data are unchanged. This remains valid for either equality at an endpoint.
+
+Simplification: no dormant bags through trie overlays. In this version the following second linear pass recovers the complete tie family on every surviving strict edge, even when many collinear ties were discarded. It also puts the output in physical rather than abscissa order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use binary connectors respecting the logical order \emph{left cell, own chain, right cell}. Within a chain the order does not matter since at most one disjoint label survives. For a shared abscissa and intercept, concatenate the two parallel buckets in merge-child order. Otherwise keep only the higher parallel line. Save immutable bucket descriptors.
+\item
+  Give each new strict edge an identity, mark it inactive if detached, and at the end of this binary merge retain just its newly made edges still active. Do not let later merges erase this saved event list. Scan the new-edge list once for this test, not all surviving edges. Mark all contacts before severing, popping or making an edge. A parallel bucket change necessarily rebuilds every surviving incident edge, since the split separating the equal key from its immediate neighbor participates in the collision. Alternatively explicitly issue a fresh identity for both incident edges at a changed bucket. Untouched inherited edges keep their old identities. There are linearly many records.
+\item
+  Once all child exception hulls are constructed, process binary merges bottom up. Within a merge process its retained new edges in decreasing order of the lower endpoint's abscissa, hence increasing price. Grouping by merge and abscissa is linear by the same two bounded-key counting passes as for the exception lists. A finger chunk can use its local sorted ordinal. For each child scan its exception envelope monotonically over these event prices. This costs linear time over all events and exception lists.
+\item
+  At a new bridge price the parent winner is the contact with smaller abscissa. That vertex was touched. Its originating child's winner therefore occurs in the exception list even though it could also have been routed from the parent. The other child's winner is exceptional by the change lemma. Thus both child scans give the true winners. For every child tying the parent support, take the complete face at that price from its winning vertex's original snapshot: the incident edge descriptor at equality, otherwise the bucket. Concatenate these in child order. This is exactly the full parent face by disjoint union. The needed incident edge descriptors are already computed by bottom-up order. No transient bridge has to provide a globally correct face.
+\end{enumerate}
+
+An inherited edge with unchanged endpoint buckets might appear to acquire an interior-only tie from the other child without a new identity. This would require a strict vertex of that child at the same support between the retained contacts (or a parallel equality at a contact). In the separated merge an old edge cannot enclose an incoming abscissa. In an interleaved merge the dyadic split between the old contacts participates whenever the other child contributes a key between them. It is then severed and joined anew. If the other child's only proposed interior label was itself dormant, that child's two strict contacts also attain support. They must be on the final closed segment, so the same argument applies. The strict-list computation can therefore ignore dormant labels throughout, \emph{including on interleaved splits}. The second pass restores them all in merge-tree leaf order, with no duplicate counts.
+
+To enter a physical subtree without its ancestors, attach an immutable bucket pointer at each saved length-trie leaf. At an internal straddling trie split attach the complete face at its inside bridge price. During initial conversion of a separated chain, inside contacts are consecutive surviving labels, so read their actual edge descriptor. During a collision use the newly created bridge. Update the leaf bucket at a parallel collision. Endpoint-only clip copies inherit the old inside face only if the split still straddles. Historical one-sided cells never read such a face. A retained crossing edge cannot have changed one of its endpoint buckets without reprocessing that split: the competing equal abscissa would have collided at every ancestor of the affected key.
+
+The local winner descent now reads the winning bucket at its leaf. If it ever crosses a split comparison at equality, take that split's face descriptor as well. Every strict edge incident to the resulting winner is encountered at the dyadic split separating its two contacts, so a tie cannot be missed. There is at most one such equality since the hull is strict. For a directional hull use the separated merge bridge and retain the first equality on descent. A strictly winning side inherits \emph{all} tied support, but at equality the higher bridge already represents both sides. Unlike clipped trie descent one can see further equalities when descending into the complete child. Those must not replace the first face. On four zero heights at zero price, taking the last one instead incorrectly returns only two of the four vertices. The oversized seam's independent chunk trees use the ordinary root snapshots, with direct linear scans over geometrically growing prefixes to build their preceding hull descriptors. This adds constant work per original operation, including the initial trie conversions. No scan of all labels in a historical version is needed.
+
+\subsection{Assigning each crossing optimum to its split}
+
+Let \(M\) be the optimum score. Write \(h_J=\lambda_J\) at internal nodes and \(h_J=+\infty\) at leaves. For this section take \(e\) to be the last maximum on \([l,r]\), and \(s\) the first minimum. They differ, even for a constant path. If \(s<e\), every optimum is a low followed by a high in the wing \([s,e]\) of prefix vertices: every potential lies between the two endpoint heights. If \(e<s\), no optimizer can strictly cross \(e\) or \(s\), since trimming at the last maximum or first minimum would strictly improve it. Use three pieces:
+
+\begin{itemize}
+\tightlist
+\item
+  if \(l<e\), a left wing \([a,e]\), where \(a\) is the first minimum on \([l,e)\);
+\item
+  the central \([e,s)\) of items;
+\item
+  if \(s<r\), a right wing \([s,b]\), where \(b\) is the last maximum on \((s,r]\).
+\end{itemize}
+
+Report a wing only if its score equals \(M\). The outer wings exhaust the optima of the respective outer pieces: any ending vertex has height at most the fixed maximum on the left, and any starting vertex at least the fixed minimum on the right. Thus just the ordered low-high pairs of each wing are wanted. For a wing of positive score every low pairs with its last vertex and every high pairs with its first. Report both sorted lists with the directional face bags described above and output every high later than each low in a two-pointer sweep. Each list is read in physical order, reversing the order inside a reflected hull when necessary. The work including preparing both lists is \(O(\log(n+1)+K_{\rm wing})\). A zero-score wing is constant, so take every nonempty interval there.
+
+\paragraph*{The central lemma.}
+In the nonempty central drawdown we have \[F_e>F_i\quad(e<i\le s),\qquad F_s<F_i\quad(e\le i<s).\] For every central optimizer \(I=[x,y)\), let \(J=[a,b)\) be the least peel-tree node containing it. Then \(J\) is contained in the central drawdown and is itself optimal.
+
+This is trivial for singletons. Otherwise \(x<t<y\) at the split of \(J\). At prices \(\alpha>h_J\), a prefix cut would have \(F_t<F_x\) and a suffix cut \(F_t>F_y\), strictly improving by trimming. Thus \(\alpha\le h_J\) and \(F_a\le F_i\le F_b\) throughout \(J\). The node cannot extend past only one boundary: e.g., if \(a<e<b\le s\) then \(F_b\ge F_e\) contradicts the strict drawdown. If \(a<e<s<b\), a prefix cut gives \(F_t\le F_s\) because \(t<s\) and \(F_t\) was minimal at the threshold. A suffix cut gives \(F_t\ge F_e\). Both contradict the strict drawdown. This proves containment. Then \(F_b-F_a\ge F_y-F_x\) proves optimality.
+
+Consequently give each optimal contained internal node \(J\) exactly the pairs \[
+ x\in[a,t),\ F_x=F_a,\qquad y\in(t,b],\ F_y=F_b.
+\] They all have value \(M\), have this exact least containing node, and exhaust all nonsingletons by the lemma. A singleton owns itself. No duplicates even for nested optimal labels.
+
+For \(\alpha<h_J\) only \((a,b)\) is possible. For \(\alpha=h_J\) precompute the two boundary lists once. In a bottom-up pass on the original peel tree build the lower hull of the start vertices \(i\) of each item, and the upper hull of the end vertices \(i+1\), using separated joins described above. Immediately before merging the children, the left child's first lower contact and its adjacent tied edge, if the edge price is \(h_J\), give precisely the required \(x\) list. Likewise the right child's last upper contact gives the \(y\) list. Keep their descriptors and the product \(w_J\) of their sizes. Each list is nonempty. These are constant-size pointers, not copies, even on a comb.
+
+\subsection{Disjoint grouping}
+
+Use the peel tree with any allowed choice of attaining seams. At price \(p\), prefix heights are \(F_i=Y_i-pX_i\) with \(X_i\) strictly increasing. Let \(M\) be the largest \(F_y-F_x\) for \(l\le x<y\le r\). If \(M<0\) all single steps are strictly negative and the winners are singletons. The starting heights are distinct. For \(M=0\) the heights are nonincreasing and the groups are the maximal constant runs with at least two vertices.
+
+Suppose \(M>0\). If \([x,y),[x',y')\) are both optimal and \(x<x'\), then \(F_x\ge F_{x'}\) by comparing \(x\) to \(y'\). When \(x'<y\), comparison to \(y\) gives the opposite inequality. Thus overlapping optimal intervals necessarily have the same starting height. A group with starting height \(L\) has a first start \(a\) and last end \(b\). \([a,b)\) is itself optimal, and all its heights are between \(L\) and \(H=L+M\). The group consists exactly of its low-before-high pairs. The spans are therefore disjoint in items. Equivalently, a maximal optimal interval is a complete low-to-high wing.
+
+A strict drawdown \([e,s)\) satisfies \(F_e>F_i\) for \(e<i\le s\) and \(F_s<F_i\) for \(e\le i<s\). We use the central lemma: the least peel node containing a maximizing pair in this drawdown is contained in it and is optimal. Applying it to the maximal span of each group proves that the entire span is a peel node. Every irreducible optimum here is also a node: if the least containing node split strictly inside that pair at its own equality price, the split height would be one of the two endpoint heights, contradicting irreducibility. Strictly below that price the only owner pair is the node itself. The nonpositive cases are immediate.
+
+\subsection{The two thresholds}
+
+For an internal peel node \(J=[a,b)\) define \(h_J\) as the minimum mean of any proper nonempty prefix or suffix. For a singleton put \(h_J=+\infty\). Then \(p\le h_J\) exactly when \(F_a\le F_i\le F_b\) for every interior vertex \(i\). For a nonsingleton this also gives \(F_a\le F_b\). At \(p<h_J\) the interior inequalities are strict. Put \[
+ g_J=\max\{h_P:P\text{ a strict ancestor of }J,\ P\text{ shares the left or right endpoint of }J\},
+\] using \(-\infty\) for the empty set. Let \(\pi(J)\) be the deepest ancestor attaining this maximum, or null. Compute both in a single top-down pass: for each side carry the largest \(h\) and deepest attaining ancestor along the current same-boundary chain. On a child edge update the shared side with the parent and reset the other side. This does not involve searching by \(p\).
+
+For any optimal label \(J\) inside a strict drawdown, \[
+ \boxed{\quad g_J\le p\le h_J,\qquad
+ J\text{ maximal}\ \Longleftrightarrow\ g_J<p.\quad}
+\] The upper inequality is just optimal trimming. For the lower one consider a sharing ancestor \(P\) with \(h_P\ge p\). It cannot extend out of the drawdown: if it extends left its right end is still \(b\) and its interior includes the strictly higher guard \(e\). The right extension is symmetric. Thus \(P\) is available and weakly dominates \(J\), strictly if \(h_P>p\). Consequently \(h_P=p\) and \(P\) is itself optimal. This proves one implication and explains why both arbitrary ancestors and immediate parents are the wrong tests.
+
+\subsection{Why the nearest larger equal span must share a boundary}
+
+The following local fact needs no external drawdown. Suppose a weak node \(P=[u,v)\) at price \(p\) has endpoint levels \(L,H\) and contains a proper node \(J\) with the same endpoint levels. Take \(P\) nearest to \(J\) among such weak ancestors. Then \(P\) shares an endpoint with \(J\) and \(h_P=p\).
+
+If \(L=H\) the entire node is constant and this is true of the immediate parent. Otherwise \(L<H\). Strict interior inequalities are impossible, so \(h_P=p\), and a legal seam \(t\) is at level \(L\) or \(H\). Suppose \(F_t=L\). If \(J\) is in the right child, that child is weak with the same two levels. By nearness it equals \(J\), sharing the right endpoint. Otherwise \(J\) is in the left loop \([u,t)\), which goes from \(L\) to \(L\) and reaches \(H\).
+
+Here is the crucial loop peel. In a current interval \([u,w)\) with left height \(L\), all heights in \([L,H]\), an occurrence of \(H\) and \(F_w<H\), any minimizing cut must be a suffix cut with threshold strictly below \(p\): a suffix from a high has negative adjusted mean and every prefix has nonnegative adjusted mean. The chosen start \(t'\) of that suffix is at or after the last high. Otherwise a later high gives a strictly more negative adjusted suffix mean, since its numerator is no larger, negative, and its duration strictly smaller. Thus the left child \([u,t')\) retains every high and the original \(J\). Iterate until its right endpoint has height \(H\). This strictly smaller weak node shares the left endpoint of \(P\), contains \(J\), and must therefore equal \(J\) by nearness.
+
+For \(F_t=H\) apply the same argument by reversing time and negating heights (positive durations in reverse order). This proves the local fact for every tie policy. For an optimal nonmaximal \(J\) above, its group's maximal span supplies a weak ancestor. The nearest such one shares a boundary, hence \(g_J=p\), and the deepest maximizer \(\pi(J)\) is exactly that nearest larger optimal label. This completes the boxed claim.
+
+Two direct negative controls, unit durations, first legal split:
+
+\begin{itemize}
+\tightlist
+\item
+  \((-1,1,0,1,-1)\) on \([0,5)\) at \(p=1/2\). The optimal \([3,4)\) has immediate parent \([2,4)\) of threshold \(0\), but \([1,4)\) of threshold \(1/2\) is the correct larger equal span. The parent-only test fails.
+\item
+  \((0,-1,0)\) on the strict single-step drawdown \([1,2)\) at \(p=-3/4\). Its winner has \(g=-1\) but the root has threshold \(-1/2\) and shares neither endpoint. All-ancestor filtering would discard this only answer.
+\end{itemize}
+
+\subsection{The exceptional price count in linear total time}
+
+When a maximal span label \(J\) has \(p<h_J\), its group is just one pair, even for a negative singleton. For an internal \(J\) with \(g_J\le h_J\) define \(T_J\) to be the number of low-before-high pairs in the whole of \(J\) at \(p=h_J\). Equality \(g_J=h_J\) is needed for intermediate links even though such a \(J\) will never be a maximal span. At a seam \(t\) of \(J=[a,b)\) first compute \[
+ W_J=|\{x\in[a,t): F_x=F_a\}|\cdot
+     |\{y\in(t,b]: F_y=F_b\}|
+\] at that price. These are exactly the pairs with least containing source node \(J\). The two destructive separated endpoint-hull sweeps of the central lemma give all these products in linear total work and words: before joining the children use the leftmost start and rightmost end contacts and their incident face multiplicities. Do not scan each full list.
+
+Initialize \(T_J=W_J\) for each internal node. Process nodes bottom up. For each \(K\) with a parent link \(P=\pi(K)\) and \(g_K\le h_K\), test the two endpoint height equalities with \(P\) at \(p=g_K\). When both hold add to \(T_P\) \[
+ \begin{cases}
+ T_K,&g_K=h_K,\\
+ 1,&g_K<h_K.
+ \end{cases}
+\] A singleton always uses the second case. Values for ineligible \(g_P>h_P\) are never needed. There are only linearly many tests, each by two exact comparisons. Counts need \(O(1)\) index words.
+
+\paragraph*{Why no missing or duplicate contributions.}
+Fix any \(J\) with \(g_J\le h_J\), at its event \(p=h_J\). Every low-before-high pair in \(J\) has a least containing node \(K\subseteq J\). If it is internal and properly spans its split, \(p>h_K\) would give a strict improvement by trimming at that split, impossible inside a weak \(J\). Hence \(K\) is weak with the same extreme levels as \(J\), also true for a singleton pair. For a proper such \(K\), by the boundary argument the closest containing weak node with both levels agrees on one boundary and has threshold \(p\). Every sharing ancestor of \(K\) inside \(J\) has threshold at most \(p\): a strictly larger value would strictly dominate \(K\). A sharing ancestor outside \(J\) must also share that boundary with \(J\), so its threshold is at most \(g_J\le p\). Thus \(g_K=p\) and \(\pi(K)\) is exactly the nearest weak ancestor with those levels. The deepest tie rule matters here. Conversely every link entering a weak matching node at this price and passing the tests is itself such a descendant with those levels. Its own contribution is just one pair if strict, or its whole already accumulated group if at equality. The least-containing ownership partition therefore sums exactly to \(T_J\).
+
+This recurrence works on arbitrary positive durations without sorting. It reuses the linear construction of the unsorted peel tree, not an arbitrary-duration query oracle.
+
+\subsection{Consequence for selection}
+
+At a global tie inside a strict drawdown, descend among disjoint eligible labels in each of the three modes:
+
+\begin{itemize}
+\tightlist
+\item
+  shortest: retain the minimum-length bucket if its length equals the queried minimum;
+\item
+  irreducible: retain \(h_J>p\);
+\item
+  all: retain \(g_J<p\), with weight \(1\) if \(p<h_J\) and \(T_J\) at equality.
+\end{itemize}
+
+The last weight is the number of pairs in the whole span, not only at its root cut. At a tied block one has \(g_J\le p\le h_J\) for every member. Store the maximum \(g\) with count and sublist strictly below it, the minimum \(h\), and the sum of \(T_J-1\) over its minimum-\(h\) labels with \(g_J<h_J\) (use zero for singletons). These constant-size summaries combine by extrema and concatenation. At a global tie subtract the maximum-\(g\) count precisely at equality with that maximum, and add the stored excess precisely at equality with the minimum \(h\). No double adjustment: labels with \(g=h\) contribute zero excess. To select, find the disjoint span by these weights and finish with one low-before-high selection on that wing. This avoids secondary rank transfer across partially overlapping owner products.
+
+\subsection{One decomposition for all three modes}
+
+Use the last maximum \(e\) and first minimum \(s\) of the prefix heights. If \(s<e\) there is one whole wing \([s,e]\). If \(e<s\) use the two optional outer wings and strict middle. A wing is an interval of vertices starting at a low, ending at a high, and lying between those levels. These pieces occur in lexicographic order, and no optimal pair strictly crosses a dividing vertex. Discard a piece of smaller score. For shortest discard longer pairs relative to the global shortest length. For negative score only the middle can contribute.
+
+On the strict middle use the threshold argument above. At the optimum an eligible label is:
+
+\begin{itemize}
+\tightlist
+\item
+  in shortest mode, a shortest bucket at the required global length;
+\item
+  in irreducible mode, a tie whose upper threshold \(h_J\) strictly exceeds the price;
+\item
+  in all mode, a tie whose same-boundary lower threshold \(g_J\) is strictly below the price. Its multiplicity is one below \(h_J\), or the entire number \(T_J\) of low-before-high pairs at equality.
+\end{itemize}
+
+The corresponding constant-word aggregates are exactly those in the maximal-span rules and the minimum-threshold rule. In particular ties with \(g_J=h_J\) add no excess in all mode. The eligible labels in each mode are pairwise disjoint. In all mode these are the complete maximal spans, not a list of overlapping root products. Each of the other modes contributes one answer per eligible label. No global membership table or missing-label correction is needed with this splitting convention.
+
+\subsection{Selecting a disjoint label}
+
+In a physical cell concatenate in logical order left cell, its own central chain, right cell. The seam chain contributes at most one eligible label. Any eligible left label is entirely before that chain label since they are disjoint. Any eligible right label is after it. The same statement holds when the cell is partial. Binary connectors can be expanded for this constant-size step. Use the same order for the two \(b\)-cells around the oversized seam, with the finger's result in between. Empty parts take no rank. The finger's complete preceding hull and its chunk prefix together give at most one eligible label. Store its identity by retaining one representative in each nonempty filtered list.
+
+Read the \(O(\log(k+1))\) accepted pieces and their counts at the queried price, retaining their cascade states. Locate the requested piece by cumulative counts and descend by the same rule. A complete accepted physical subtree has height \(O(1+\log k)\): dyadic levels to one chosen chain and at most the weighted depth of one chain search therein. At a complete nested-chain block the desired label is the unique eligible one, directly available from its filtered descriptor. In all mode its residual ordinal is relative to the whole group. If it has multiplicity above one, finish by the wing operation below on that span, whose length is at most \(k\). Thus there is only one additional wing search per selection.
+
+\subsection{Wing operations, including irreducibles}
+
+For a positive wing mark its low vertices L and high vertices H. Ignore all others. All mode uses all strictly ordered L-before-H pairs. Irreducible mode uses exactly the adjacent LH transitions in the mark subsequence, since any intervening low or high would permit deleting a zero end. Shortest uses just the minimum-length such transitions. A zero-height wing is constant, with all distinct-position pairs or just adjacent pairs, so these operations are elementary (binary search a triangular prefix sum for all-pair selection).
+
+For a block store its low and high counts, its first and last marked positions and kinds, the number of ordered pairs, the list and count of adjacent LH transitions, and the shortest such length with its list and count. Concatenation adds the product of left lows and right highs to the two pair counts. It creates one new transition exactly when the last left mark is L and the first right mark is H. Compare the three minimum lengths, concatenating all lists attaining the minimum. Use immutable concatenation records with empty lists skipped.
+
+We next establish uniqueness of the special price. On a balanced binary tree of prefix vertices let a block's low marks be its minimum-height positions, high marks its maximum-height positions. If their two spans in index order are disjoint, the number of low-before-high pairs is either zero or the product. For a block with at least two vertices the spans overlap at exactly one price, the unique minimizer of \[
+ \max_i(Y_i-\alpha i)-\min_i(Y_i-\alpha i).
+\] Indeed the active affine differences have slopes \(j-i\) for high \(i\), low \(j\), so zero lies in their convex hull exactly at overlap. Width is coercive and convex, and cannot be constant on an open interval: a fixed active nonzero difference has nonzero slope, while identically zero width on an interval is impossible. The zero-width case at one price is allowed.
+
+At an internal block its special price is one of at most four already available candidates: a child's special price, or the upper or lower bridge slope at this split. If neither extreme spans the split, overlap forces both extremes to be in the same child and overlapping there. Otherwise that extreme has a tie across the split, which is precisely the corresponding bridge. For a singleton child use no special price.
+
+To get these summaries on an accepted physical vertex block, the unique width-minimizing price argument still applies. Ignore a local extreme missing its target value. If the two local extremal spans are disjoint, all marks of one kind precede all of the other, and the directional face counts and extreme positions suffice. Overlapping spans occur at just one price in a block of two or more vertices. Precompute this block's summary at that price by testing the two child special prices, if present, and the two merge bridge prices. Compare the combined extreme spans. At a positive-width overlap combine the child summaries relative to the parent target values. A child missing one target needs only the other directional summary. One with both uses its already saved overlap or the disjoint case. At zero width use the explicit constant-block convention. The child extrema and multiplicities are available from local entry above in \(O(1+\log m)\) for span \(m\). Summed over all dyadic blocks the construction cost is linear. There is no need for a second persistent subpath structure.
+
+For ordered-pair selection carry the number of target highs after the current block, initially zero. Starts in its left half contribute its internal pair count plus its low count times the number of highs in the right half and external suffix. On following the left half add the right high count to that external suffix. On following the right subtract the skipped total from the ordinal. Use the same formula for the initial list of canonical blocks with suffix totals. At the chosen start, select the remaining high ordinal in the suffix by another directional descent. For the other modes use the transition counts in left, cross, right order, discarding pieces whose minimum differs from the required shortest length in shortest mode. Both descents use at most \(O(\log(k+1))\) operations. A constant wing uses its direct formulas.
+
+\subsection{Reporting in output order}
+
+If order is unimportant, traversing the disjoint eligible label bags takes time proportional to their size plus the number of accepted blocks. Every all-mode label contributes at least one pair. To expand a whole maximal label \(J\) at \(p=h_J\), save just two more face pointers in the bottom-up endpoint passes of the maximal-span construction. Immediately after merging its children take the leftmost start and rightmost end contact faces for the entire \(J\), not only before the merge at its seam. These contain all eligible lows and highs, in order or reverse order. If the wing is positive, every low pairs with its last high and every high with its first low. Thus reading both lists and emitting every ordered pair with a monotone advancing first-valid-high pointer costs \(O(T_J)\), also true by direct enumeration at zero width. At a strict price return the one pair of endpoints. No new logarithmic search is made per label. Ordinary outer wings use the same two-list output in all mode, and the precomputed transition lists in the other modes.
+
+For lexicographic reporting the second pass described above already returns the disjoint label lists in physical order. The extremal filters use ordered concatenations, so taking all labels above a minimum or below a maximum preserves that order. In a nested chain only one eligible label can remain. Visit left, chain, right at partial cells and likewise around the oversized seam. Within each all-mode wing enumerate lows in increasing order and emit the increasing valid high suffix for each, maintaining the first valid high with one monotone pointer. A directional bag has physical vertex order since its underlying separated tree has that order. The auxiliary endpoint passes use the corresponding orientation or reverse traversal.
+
+\subsection{Rectangles and scope}
+
+For starts in \([a,b)\) and final items in \([c,d)\) put \(C(i,j)\) equal to the count on \([i,j)\), returning zero on empty windows, on a score mismatch with the original query, or on a shortest-length mismatch in shortest mode. Irreducibility depends only on the chosen pair. Thus the desired count is \[
+ C(a,d)-C(b,d)-C(a,c)+C(b,c).
+\] A rank is obtained by counting the smaller starts and then the smaller ends at the prescribed start. Membership is the singleton rectangle test.
+
+The starts strictly before \(c\) form an initial block \([a,\min(b,c))\), in which every allowed end is admissible by order. For all optima the answer there is empty or the Cartesian product of attaining low starts and high ends by the low and high rule. Compute its count, then select by quotient and remainder or a single logarithmic search, and select the two extremes by directional descent. For irreducibles or shortest there is at most one such pair, since they all cross the same cut. If the rectangle count indicates one, it uses the latest tied low and earliest tied high: any later low or earlier high would leave a zero proper end. The rank and existence tests use the original \(M\) and original shortest length, not just the extremal product.
+
+All remaining starts are at least \(\max(a,c)\). In the subwindow \([\max(a,c),d)\) the lower end restriction is now automatic. Keep just the answers whose starts are below \(b\). If the local maximum (and, when requested, the shortest length) matches the original, these are a prefix of the subwindow's ordinary lexicographic answer list. Its length is a four-call count. Select there at the residual ordinal. Otherwise this part is empty. The strict-before-\(c\) block precedes the second block, so the total cost remains logarithmic.
+
+For output without scanning unwanted prefixes, split into at most three disjoint classes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Starts in \([a,\min(b,c))\) and final items in \([c,d)\);
+\item
+  Both in \([u,v)\) with \(u=\max(a,c)\) and \(v=\min(b,d)\);
+\item
+  Starts in \([u,v)\) and final items in \([v,d)\).
+\end{enumerate}
+
+Skip empty classes. The second uses ordinary reporting in its own window, provided the scores and requested length agree. The others are Cartesian by order. For all mode take the product of minimum starts and maximum ends if its score agrees. Every factor is nonempty and all their elements appear in the output. For shortest or irreducible there is at most one pair in either such class, by disjointness across its cut. If the rectangle count says it exists, it must use the latest attaining start and earliest attaining end or a proper zero end could be removed. Merge these constant-many ordered streams by endpoint order. This proves the \(O(\log(k+1)+K)\) bound also after restriction, without relying on fast skipping inside an unbalanced concatenation bag.
+
+\paragraph*{Evidence.}
+An exact research implementation recorded 25,510 window--price
+queries over 433 arrays and 4,980 further endpoint rectangles.
+It checked counts, ordered output and selected ranks against
+enumeration. This extension has a separate proof and test record
+from the canonical index. No formal verification is claimed.

@@ -1,0 +1,137 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={How Many Offsets Require Different Maximum-Sum Segments? Fixed Real Alphabets and a Succinct Range Index},pdfauthor={Denis Mingulov},pdfsubject={Working draft, for author review}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\opt}{\operatorname{opt}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{How Many Offsets Require Different Maximum-Sum Segments?\\[3pt]
+\large Fixed Real Alphabets and a Succinct Range Index}
+\author{Denis Mingulov\\\small Independent Researcher\quad
+\href{https://orcid.org/0009-0006-7509-2685}{ORCID 0009-0006-7509-2685}}
+\date{Working draft for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Subtract the same price from every letter of a word. How many prices can force mutually incompatible maximum-sum segments? For a fixed finite real alphabet with positive maximum and at least two letters, we prove the sharp exponent $d/(d+1)$, where $d$ is the rational rank of the length--value pairs $(1,x)$. Over all alphabets of size at most $s$, the worst exponent is $s/(s+1)$, attained by one alphabet independent of the word length. Thus three rational letters and the three letters $0,1,\sqrt2$ have different exponents. The proof charges disjoint positions to distinct chords of a concave chain. As a consequence, a word over a known fixed alphabet can be stored, together with a range-query index, in $n\log_2 s+o_s(n)$ bits, with linear-time construction and logarithmic-time queries in an exact arithmetic model. We specify how to recover both the score and the canonical witness at all real prices, including ties.
+\end{abstract}
+
+\section{One word, many prices}
+For a length-$n$ word $X$ on a finite alphabet $\Sigma\subset\R$, write $I=[i,j)$, $0\le i<j\le n$, $w(I)=j-i$ and $v(I)=\sum_{k=i}^{j-1} X[k]$. At price $t$ its score is $v(I)-t w(I)$. Empty intervals are never allowed.
+At price $t$ let $A(t)$ contain the pairs $(w(I),v(I))$ of \emph{all} optimal intervals. Following Jo and K\"oppl~\cite[Sec.~5.2]{jk}, two prices are incompatible if their sets $A(t)$ are disjoint. Equal pairs realized at different positions represent one answer type. There is no tie-breaking in this definition. When an index must return a particular interval, it maximizes score, then minimizes length, then minimizes start.
+
+Define $U_\Sigma(n)$ as the largest size of a pairwise incompatible family of nonnegative prices for a \emph{single} length-$n$ word, maximized over words on $\Sigma$. A word need not use the entire alphabet. Unless stated otherwise, $s=|\Sigma|$ is fixed, $n\ge1$, and constants with alphabet subscripts may depend on the indicated data but not on $n$.
+\begin{theorem}\label{main}
+For every fixed integer $s\ge2$,
+\[
+ \max_{1\le |\Sigma|\le s} U_\Sigma(n)=\Theta_s(n^{s/(s+1)}).
+\]
+For a prescribed alphabet with $|\Sigma|\ge2$ and $M=\max\Sigma>0$, set
+$d=\dim_{\Q}\operatorname{span}_{\Q}\{(1,x):x\in\Sigma\}$ in the rational vector space $\R^2$. Then
+\[
+ U_\Sigma(n)=\Theta_\Sigma(n^{d/(d+1)}).
+\]
+\end{theorem}
+The rank is between $2$ and $s$ for distinct letters with $s\ge2$. For $\{0,1,2\}$, $(1,2)=2(1,1)-(1,0)$ and $d=2$. For $\{0,1,\sqrt2\}$, the sum coordinate forces the coefficients of $1$ and $\sqrt2$ in a rational relation to vanish, then the length coordinate eliminates the remaining coefficient. Thus the exponents are $2/3$ and $3/4$, not two versions of a universal ternary exponent.
+
+If $M\le0$, an occurrence of the largest letter in the \emph{word} is optimal for every $t\ge0$, so $U=1$. For a singleton positive alphabet, length $n$ wins below its letter and length one above; $U=2$ for $n>1$ and $1$ for $n=1$. For the full price line, the preceding singleton count holds for every letter. For any nonsingleton alphabet the rank formula holds on the full line, regardless of sign: translating the alphabet and prices by a common constant preserves every score, and the rank is invariant under the rationally linear invertible map $(l,y)\mapsto(l,y+cl)$ on $\R^2$.
+
+\paragraph{Relation to earlier work.}
+Sakai~\cite{sakai} studied the whole-array offset index. Jo and K\"oppl~\cite[Thm.~23]{jk} proved the binary $2/3$ law using a planar lattice upper bound and blocks with distinct densities. Their 15 December 2026 revision asks, in Section 7, for the sharp bound on larger fixed real alphabets. Our lower bound extends their decreasing-density construction; the new upper bound uses disjoint charges, not the spacing of lattice points in the score plane. Their Theorem 33 stores a whole-array score-and-length function for integer inputs in $[1,n]$ in $O(n)$ bits; it does not report endpoints on arbitrary windows. Their Corollary 37 gives an order-$n\log s$ encoding lower bound for suffix queries in its setting. Here a matching leading term for the stronger score-reporting range interface follows from the count. The earlier deposited range paper~\cite{vone} treats unrestricted real inputs with a different, word-space index. We do not claim a new linear-time whole-array construction, a general-real range result, or a peer-reviewed priority determination.
+
+\section{From optimal pieces to disjoint charges}
+Consider the upper envelope of the lines $v-tw$. For parallel lines discard those with smaller intercept; deduplicate each remaining pair. Let $H$ be the set of lines uniquely active on some nonempty open subinterval of $(0,\infty)$. Choosing one interior price per such piece gives $|H|$ incompatible prices. Conversely, assign each $t\ge0$ the line active just to its right. This line is optimal at $t$ by continuity; two prices assigned the same line cannot be incompatible. This proves equality even when several lines touch only at a breakpoint or at zero. The same proof works on the full price line. Sorted by increasing length, the points $(w,v)$ in $H$ are the successive vertices of a strictly concave piecewise-linear chain: equal consecutive slopes would expose the intervening vertex only at a single price.
+
+Select one realizing interval for each of these vertices. Two selected intervals cannot overlap without containment. Otherwise use the interval winning at the higher price; its part outside the other interval is an end segment. Removing that segment leaves a nonempty competitor, so the end segment has nonnegative score there. At the lower price the end segment has strictly positive score. Adding it to the other interval then improves that winner, a contradiction. Thus the representatives form a forest ordered by inclusion. All have distinct lengths.
+
+Charge each leaf all its positions and each unary (one-child) node its positions outside its single child. Branching nodes receive no charge; there are at most as many of them as leaves, by summing child counts in the forest. The charged sets need not be intervals, but they are nonempty, disjoint, and of total size at most $n$.
+\begin{lemma}\label{charge}
+Different unary nodes have different charge pairs (cardinality, unadjusted sum).
+\end{lemma}
+\begin{proof}
+A unary charge is the chord from its child's vertex to its own vertex. There is at most one chord beginning at each vertex, since a child has at most one parent. For two starting vertices $x<y$ and a common positive horizontal span $h$, let $F$ interpolate the vertex chain. The integrals of the nonincreasing edge slope on $[x,x+h]$ and $[y,y+h]$ show that
+$F(x+h)-F(x)\ge F(y+h)-F(y)$. The inequality is strict: $y$ is an interior corner as $x<y<y+h$, and for $0<u<\min(h,y-x)$ one has $x+u<y<y+u$. The slopes strictly drop across that corner (ignoring the finitely many edge endpoints). Equal spans therefore have distinct rises.
+\end{proof}
+
+For $L\ge1$ at most $n/L$ charges have more than $L$ positions. Short leaves have distinct lengths, so there are at most $L$ of them. A short unary charge has a frequency vector in $\{0,\ldots,L\}^s$. By Lemma~\ref{charge} there are at most $(L+1)^s$ such nodes. The count of all vertices is bounded by the number of unary nodes plus twice the number of leaves. It follows that
+\[
+ |H|\le (L+1)^s+2L+2\lceil n/L\rceil .
+\]
+Taking $L=\lceil n^{1/(s+1)}\rceil$ gives the upper bound uniform over alphabets of size at most $s$. For a prescribed alphabet choose a rational basis of the span of $(1,x)$. All coordinates of the finitely many generators have a common denominator and bounded absolute values. A sum of at most $L$ generators lies on that fixed grid in a box of side $O_\Sigma(L)$ in dimension $d$. There are $O_\Sigma(L^d)$ such points. Set $L=\lceil n^{1/(d+1)}\rceil$ to obtain the prescribed-alphabet upper bound. No uniformity in rational denominators is used.
+
+\section{Realizing the exponents}
+Choose $d$ independent generators including $(1,M)$ by extending this nonzero vector to a basis chosen from the generators. Produce $\Omega_\Sigma(L^d)$ distinct primitive vectors of positive letter counts, each of total length $O_\Sigma(L)$ and strictly positive mean less than $M$. For $1\le a,b\le L$ there are $\Omega(L^2)$ coprime pairs: the fraction with a shared divisor is at most $\sum_{j\ge2}j^{-2}<1$. For $d=2$ use $b$ copies of the smaller letter and $a+Cb$ copies of $M$, with integer $C$ large enough to give a positive total for every pair. For $d\ge3$ assign $a,b$ to two smaller letters, arbitrary counts in $[1,L]$ to each remaining nonmaximum letter, and any count in $[CL+1,(C+1)L]$ to $M$. A fixed $C$ suffices since the total possible negative contribution is at most $L\sum_{x\ne M}|x|$. In both cases the counts have gcd one. Equality of means would make the normalized count vectors give equal rational combinations of the independent pairs: their length coordinates both equal one and the other coordinates equal the mean. Thus the two vectors would be proportional; primitivity forces equality. All means are distinct.
+
+Write each vector as a block with its letters in nondecreasing order. Concatenate the blocks in strictly decreasing order of mean and place in front a run of $M$ longer than the entire tail. At a price strictly between consecutive means, every interval avoiding the run scores at most $|\text{tail}|(M-t)$, strictly less than the run. Every interval hitting the run improves by extending to include all of it unless it already does. Among the resulting prefixes, the boundary scores strictly increase through the blocks of positive gain and strictly decrease after them. In each block the adjusted increments are nondecreasing, so the partial prefix scores lie at or below the chord between the two boundary scores. Since the boundary scores differ at our price, a proper internal prefix is strictly worse than their maximum. There is a unique winning interval at the cut. Different cuts give different lengths, so their prices are pairwise incompatible.
+
+The constructed length is $O_\Sigma(L^{d+1})$. Choose $L$ the floor of a sufficiently small multiple of $n^{1/(d+1)}$ and extend the leading run to reach length exactly $n$; all comparisons above persist. This proves the matching prescribed-alphabet bound for sufficiently large $n$. For the worst size-$s$ alphabet one fixed example suffices: $1,\theta,\ldots,\theta^{s-1}$ with $\theta=2^{1/s}$. The powers are rationally independent since $T^s-2$ is Eisenstein at $2$. Their length--value pairs therefore have rational rank $s$. This completes the proof of Theorem~\ref{main}.
+
+\section{All prices and all windows}
+\begin{theorem}\label{encoding}
+Fix a known alphabet of size $s\ge2$. In the model specified below there is an encoding of $X$ and its index in $n\log_2 s+o_s(n)$ retained bits. For any nonempty window and real price it returns the canonical nonempty interval and score in $O_s(\log(n+1))$ time. The same bound holds for the best prefix and suffix of the window. Construction takes $O_s(n)$ time and $O_s(n)$ temporary words.
+\end{theorem}
+\paragraph{Model.}
+The text may be supplied as symbol identifiers or mapped to a fixed known alphabet by comparisons. Packed integer words have $\Theta(\log(n+1))$ bits sufficient for addresses, with constant-time word arithmetic, multiplication, shifts and division with remainder. Access, addition, subtraction, comparison and multiplication by word integers of exact real alphabet values and of the real query price cost one operation. Equivalent operations on constant-size tuples suffice during construction to compare quotient keys by positive-denominator cross products. Dynamic work storage of an exact real counts as one temporary word/cell, \emph{not} as $O(\log n)$ bits of precision. The returned real and the price are not retained; if the alphabet is not known externally it requires $s$ additional real cells. We make no floating-point stability or uniform growing-alphabet claim.
+
+\subsection{Local catalogs and their deterministic construction}
+For every dyadic block maintain its whole-interval record and three canonical-winner catalogs: nonempty prefixes, nonempty suffixes and all nonempty subintervals. Each record contains endpoints, length and raw sum (or letter counts). A catalog lists one representative per open piece on the full real price line, plus its finite change keys. At a breakpoint the line active on the right is a shortest maximizer, because increasing the price first removes longer tied lines. Within an identical line choose its earliest representative independent of the price. Thus no isolated tie requires a separate record. The frequency bound just proved applies on the full line by the same forest argument. It applies to anchored catalogs as well: their chosen intervals are already nested and the chord and charge proof is unchanged. For a block of $m$ positions each list has at most $K(m)=O_s(m^p)$ records, $p=s/(s+1)<1$.
+
+At one price write a block summary as $(T,P,S,W)$ for its total, best prefix, suffix and unrestricted record. For adjacent left and right blocks let concatenation of adjacent records be denoted $+$ (add their lengths and sums), and let $\lor$ choose by score, shorter length, then earlier start. The joined summary is
+\[
+\begin{aligned}
+ T&=T_L+T_R, &P&=P_L\lor(T_L+P_R),\\
+ S&=S_R\lor(S_L+T_R), &W&=W_L\lor W_R\lor(S_L+P_R).
+\end{aligned}
+\]
+These alternatives exhaust the possibilities. In a crossing interval the two scores are maximized separately. To minimize the total length among these maximizers one must minimize each part; a fixed length determines the starting point of the left suffix. Thus independent canonical choices preserve both tie rules. A one-letter summary has all four records equal and so handles nonpositive scores without a special empty answer.
+
+To build catalogs for a join, obtain the candidates in the displayed recurrence. For $S_L+P_R$, sweep the two ordered lists of change keys: emit the initial sum and advance \emph{both} lists when their keys tie before emitting the new sum. For translations by a whole block add its fixed record to the entire list. Each stream has nonincreasing length as price increases. Merge the constant number of streams by length; for equal lengths keep the largest sum, then earliest start. The upper envelope of the remaining lines is obtained by a stack in descending length: before appending a line remove the old top while its intersection with the new one is at or before the key at which it first wins. Append the new top and intersection key. Each line is pushed and popped at most once; equality in the pop condition removes the zero-width regime. The stack rule follows because the shorter new line dominates the old top at and after their crossing. This constructs all three lists in time linear in the child lists plus their outputs. The root size is padded conceptually to the next power of two $N<2n$ (for $n=1$, take $N=1$) using one known symbol. The total number of entries over all levels is $O_s(N\sum_{j\ge0}2^{-j(1-p)})=O_s(n)$, hence so are construction time and temporary words.
+
+\subsection{One price search for a window}
+Let $b$ be the largest power of two at most $\log_2 n$ (bounded $n$ is handled directly). Retain only the levels for spans $b,2b,\ldots,N$. For a node, stably merge its three finite key streams and the second, fourth, and subsequent even-numbered positions of each child's augmented stream. Bottom nodes do not promote children. Keep prefix counts of positions from each stream, including the zero prefix. The root search returns the number of keys at most the query price; the three local counts then locate the canonical witnesses. If the number of passing promoted positions of a child is $j$, the passing prefix of its full stream has size $2j$ or $2j+1$. Test the next key if it exists. This relation counts \emph{positions}, including ties, so equal-price groups need no search of their own. Stable merging and filling the counts take linear time per augmented list (the fractional-cascading principle~\cite{fc}).
+
+Scan the at most two partial $b$-blocks of a window once using one-letter summaries. If it lies within one such block, scan just that window. For the intervening whole blocks descend from the root, retaining only intersecting nodes, stopping on fully covered nodes. Only the two boundary paths can be partial at a depth; each has at most two children, so $O(\log(n+1))$ nodes are examined. Propagate the price ranks using the preceding rule and fold fully covered summaries and scanned fragments in physical left-to-right order. No padded symbol enters the answer. The scans cost $O(b)$; root bisection and descent take $O_s(\log(n+1))$ time in total.
+
+\subsection{Retained bits, including the word}
+For a span $m$ use the explicit capacity
+\[
+ L=2^{\lceil(\log_2 m)/(s+1)\rceil},\qquad
+ K(m)=\min\{m,(L+1)^s+2L+2\lceil m/L\rceil\}.
+\]
+This integer upper bound follows from the charges and the distinct lengths. For the augmented keys use $A(b)=3K(b)$, $A(m)=3K(m)+A(m/2)$: the two child streams contribute at most half of each. Thus $A(m)=O_s(m^p)$ by a geometric sum, and also $A(m)\le6m$.
+
+Encode each interval's endpoints relative to its node and its $s$ letter counts; include the counts for the full block. A finite change key is a difference of two raw sums divided by their length difference, orienting the denominator positively. Store the $s$ signed count differences and the integer denominator: all magnitudes are at most $m$ even for a promoted descendant key. Compare to the real query using a dot product with the known alphabet and a cross multiplication. The initial interval needs no $-\infty$ real: its index is zero passing finite keys. Counts in the augmented ranks fit $O(\log(m+1))$ bits. A block's capacities thus require $O_s(m^p\log(m+1))$ bits including the actual sizes and the rank-zero row.
+
+Concatenate fixed-capacity slots of the same layout per level, \emph{without} per-node word alignment or pointers. The level base plus a node number times its slot width locates its data; every field spans a bounded number of words. The $O(\log n)$ level descriptors (including strides and offsets) cost $O_s(\log^2(n+1))$ bits. Summing the slots gives
+\[
+ O_s\!\left(\sum_{m=b,2b,\ldots,N}(N/m)m^p\log(m+1)\right)
+ =O_s\!\left(n b^{p-1}\log(b+1)\right)=o_s(n).
+\]
+In the equality, writing $m=b2^j$ gives a convergent geometric series and its first moment. Initializing these capacities in the construction takes at most linear time, even if each field is filled separately.
+
+For the text itself choose $h$ maximal with $s^{2h}\le n$, taking bounded $n$ directly. Store each group of $h$ symbols as a base-$s$ number in $\lceil h\log_2 s\rceil$ bits and pad the last group. Rounding and padding waste $O_s(n/h+h)=o_s(n)$ bits. A table of powers up to $s^h$ takes $O_s(\log^2(n+1))$ bits, and digit extraction takes a constant number of word operations. No global table of real prefix sums is retained. The complete catalogs used in construction can now be discarded, proving Theorem~\ref{encoding}. A singleton window queried at price zero reveals its letter from the score. Thus any fixed-length representation supporting this interface must distinguish $s^n$ words and needs at least $n\log_2 s$ bits before rounding.
+
+\section{Checks and limits}
+Run \texttt{python3 check.py} beside the source. It compares all three window witnesses with literal interval enumeration, including every distinct-slope intersection, mid-cell samples and exterior cells on its small instances. A separate optimal-set calculation checks the incompatibility packing on both price domains; it does not count envelope vertices as its oracle. The tests include exact arithmetic in $\Q(\sqrt2)$, degeneracies and simultaneous changes. Two block constructions check unique maximizers (not just one chosen witness) using independent streaming counts. A second control, \texttt{python3 packed.py}, stores the text and all retained block payloads in a single packed bit image and recomputes witnesses from those bits. It checks all three winners after discarding its transient construction tree. Python big-integer field extraction and the reference encoder are functional tests, not measurements of the RAM bounds. Finite tests cannot establish an asymptotic bound, and neither theorem is asserted to be machine-verified here.
+
+The constants are fixed-alphabet constants. No transition formula for a rational ternary alphabet whose denominator grows with $n$, no bound uniform in growing $s$, and no exact finite nested-versus-unrestricted extremal formula is claimed. The index does not enumerate every tied occurrence, and the information argument uses score reporting, not endpoints alone.
+
+\paragraph{Preparation.} This draft draws on earlier working proofs and uses substantial assistance from OpenAI models, including GPT-6.2 Astra, in proof review, executable checks and writing. It is prepared for author review; no independent peer review is implied.
+\begin{thebibliography}{9}
+\bibitem{jk} S. Jo and D. K\"oppl. \emph{Indexing Range Maximum-Sum Segment Queries with Offsets}. SWAT 2026, 23:1--23:16. Full version, 15 December 2026,
+\href{https://arxiv.org/abs/2607.18739v2}{arXiv:2607.18739v2}.
+\bibitem{sakai} Y. Sakai. A Data Structure for the Maximum-Sum Segment Problem with Offsets. CPM 2024, 26:1--26:15. \href{https://doi.org/10.4230/LIPIcs.CPM.2024.26}{doi:10.4230/LIPIcs.CPM.2024.26}.
+\bibitem{fc} B. Chazelle and L. J. Guibas. Fractional cascading: I. A data structuring technique. \emph{Algorithmica} 1 (1986), 133--162. \href{https://doi.org/10.1007/BF01840440}{doi:10.1007/BF01840440}.
+\bibitem{vone} D. Mingulov. \emph{Linear-Space Range Maximum-Sum Segment Queries with Offsets}. Archived preprint and artifacts, version 1 (2026). \href{https://doi.org/10.5281/zenodo.25244592}{doi:10.5281/zenodo.25244592}.
+\end{thebibliography}
+\end{document}

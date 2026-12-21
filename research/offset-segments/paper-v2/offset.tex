@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,66,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Linear-Space Range Maximum-Sum Segment Queries with Offsets},pdfauthor={Denis Mingulov},pdfsubject={Working revision for author review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\title{Linear-Space Range Maximum-Sum Segment\\Queries with Offsets}
+\author{Denis Mingulov\\[3pt]\small Independent Researcher\quad
+\href{https://orcid.org/0009-0006-7509-2685}{\small ORCID 0009-0006-7509-2685}}
+\date{\small\textcolor{ink}{Working revision for author review}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\smallskip
+\noindent\small\textbf{Version note.} The
+\href{https://doi.org/10.5281/zenodo.25244592}{archived preprint}
+and its \href{https://github.com/mingulov/math/tree/offset-segments-v1/research/offset-segments}{code and proofs}
+cover the packed index. This revision adds the chronological construction and the window-sensitive query. Neither is part of the deposited result.
+\normalsize
+{\footnotesize\tableofcontents}
+\clearpage
+\input{body}
+\input{peel}
+\input{linear}
+\input{local}
+\input{methods}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

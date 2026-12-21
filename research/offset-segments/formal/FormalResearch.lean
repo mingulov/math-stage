@@ -59,3 +59,4 @@ import FormalResearch.Discrete.OffsetTraversal
 import FormalResearch.Discrete.OffsetRAM
 import FormalResearch.Discrete.OffsetContract
 import FormalResearch.Discrete.OffsetHybridBudget
+import FormalResearch.Discrete.OffsetPeel

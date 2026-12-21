@@ -85,3 +85,44 @@ hybrid-full: build/hybrid-test
 	build/hybrid-test --full
 
 check: contest-check range-check native-check range-baselines-check hybrid-check
+
+PEEL_GEOMETRY = tests/peel_geometry.cpp range/peel_geometry.hpp range/index.hpp range/packed_bits.hpp
+build/peel-geometry: $(PEEL_GEOMETRY) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/peel-geometry-san: $(PEEL_GEOMETRY) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+.PHONY: peel-geometry-check peel-geometry-sanitize
+peel-geometry-check: build/peel-geometry
+	build/peel-geometry
+peel-geometry-sanitize: build/peel-geometry-san
+	build/peel-geometry-san
+check: peel-geometry-check
+sanitize: peel-geometry-sanitize
+
+PEEL_TREE = tests/peel_tree.cpp range/peel_tree.hpp range/peel_geometry.hpp range/index.hpp range/packed_bits.hpp
+build/peel-tree: $(PEEL_TREE) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/peel-tree-san: $(PEEL_TREE) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+.PHONY: peel-tree-check peel-tree-sanitize
+peel-tree-check: build/peel-tree
+	build/peel-tree
+peel-tree-sanitize: build/peel-tree-san
+	build/peel-tree-san
+check: peel-tree-check
+sanitize: peel-tree-sanitize
+
+CHRONO = tests/chronological.cpp range/chronological.hpp range/peel_tree.hpp range/peel_geometry.hpp range/index.hpp range/packed_bits.hpp
+build/chronological: $(CHRONO) | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+build/chronological-san: $(CHRONO) | build
+	$(CXX) $(CXXFLAGS) $(SAN) $< -o $@
+.PHONY: chronological-check chronological-sanitize
+chronological-check: build/chronological
+	build/chronological
+chronological-sanitize: build/chronological-san
+	build/chronological-san
+check: chronological-check
+sanitize: chronological-sanitize
+build/chrono-counts: bench/chrono_counts.cpp $(filter %.hpp,$(CHRONO)) | build
+	$(CXX) $(CXXFLAGS) $< -o $@

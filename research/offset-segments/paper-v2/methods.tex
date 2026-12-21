@@ -1,0 +1,194 @@
+\section{Methods, verification and limits}\label{sec:methods}
+
+\paragraph*{Scope of the evidence.}
+The Lean proofs and native comparisons below concern the original
+construction in Theorem~\ref{thm:range} and the one-block algorithm.
+The new tree and its two search variants do not yet have a comparable end-to-end formal certificate.
+We reran the exact Python controls for the chronological and local
+searches during this revision. The following counts agree with the
+original runs. These are replays of the same programs. The reference
+scans are independent of their index queries.
+
+For the chronological tree, the recorded exact differential tests
+compare 115,611 window--price triples on 411 arrays with an independent
+scan. There were 60,424 drawdowns and 55,187 direct answers. The
+small panel includes all ternary words through length five, prices
+where lines meet, and open cells between them. A second panel compares
+2,600 queries on 40 trees with arbitrary labels against full enumeration.
+A separate review examined the child exception rule, deferred clipping,
+the weighted paths and the cost of each recursive splice. The physical
+variant has its own record of 116,523 unit queries and 3,408 queries
+with nonadditive labels. These checks test finite instances. No native timing below compares these constructors.
+The new C++ candidate-tree builder checks against independently enumerated
+cut certificates on 3,384 arrays (58,686,525 interior comparisons).
+Its two directional hull and tangent primitives were separately checked
+on 1,386,772 extremal queries and 85,394 cut certificates.
+The test-only point scans are absent from construction. A C++ implementation
+of the chronological search returned the canonical witness and signed numerator
+on 279,176 queries (1,148 arrays), matching the archived packed index. The
+small panel also uses literal interval enumeration. In the 4,096-item random
+control, the chronological layout retained 8,132,556 heap bytes and peaked
+at 8,957,024, compared with 179,248 and 314,160 for the packed baseline.
+Counts exclude the supplied input, stack and allocator overhead. These are
+implementation comparisons, not evidence for the asymptotic bounds.
+
+\paragraph*{Archived materials.}
+
+
+The companion artifact
+(\href{https://github.com/mingulov/math/tree/offset-segments-v1/research/offset-segments}%
+{\texttt{research/offset-segments}}) includes Lean 4.33.0 proofs with
+a pinned Mathlib, a packed range model, solvers, tests and run logs.
+
+\paragraph*{Formal statements.}
+Lean names below are relative to the namespace
+\texttt{FormalResearch.\allowbreak Discrete.\allowbreak Offset}.
+From raw entries and \(n>0\), \texttt{all\_offsets\_index} proves
+the canonical whole-array answer against literal adjusted sums at
+every real offset, the exact change keys, at most \(n\) records
+and at most \(\lfloor\log n\rfloor+1\) binary search iterations.
+It stores changes in reverse key order. The \(25n\) bound counts
+pass and stack iterations under a specified meter. Linear RAM time
+assumes constant-time real arithmetic and indexed access,
+including single-owner bucket updates.
+
+For ranges, \texttt{Search.Wire.range\_index} proves the canonical
+witness and score against every nonempty competitor for every legal
+range and real price. The logical image consists of Boolean lists,
+a height and \(n+1\) prefix sums. Its bit, directory and node bounds
+are as above; the root fuel is at most \(h+3\), with at most \(4h+1\)
+visits. Equal prices use a stable merge rather than the heap order;
+both preserve each input subsequence and pass each tie group in full.
+
+\texttt{Search.RAM.range\_index} refines this image to flat arrays.
+It checks the scatter into origin buckets, the depth-first build and
+live buffers, aligned storage including select exceptions, and the
+query through individual key probes, bridges, crossing reads and joins.
+For \(L=1+\lfloor\log n\rfloor\), the respective bounds on build work,
+retained space, peak space and query work are \(5632nL\), \(3776n\),
+\(6624n\) and \(1431L\) in the artifact's charged units. These are
+bounds on a schedule, not measurements or native instruction counts.
+The RAM interpretation assumes unit-cost word operations and indexed
+updates, constant-time rank and select, and linear work and scratch
+per tape. The Lean tape uses a different rank/select layout from
+Lemma~\ref{lem:bits}. The theorem \texttt{Search.RAM.range\_with\_builder}
+sums the actual tape-builder calls: charge a uniform
+\(k(M+1)\) work and scratch on \(M\) bits, and the conservative bound
+scales by \(1+k\). This does not certify C++ or time Lean evaluation.
+Fresh kernel replay passed. The axiom audit admitted only propositional
+extensionality, classical choice and quotient soundness.
+
+\paragraph*{Exact range checks.}
+An exact Python model writes the bit fields, discards explicit keys
+and probes the resulting representation. On every ternary array
+over \(\{-1,0,1\}\) of lengths 1 through 7 and every subrange,
+a separate oracle enumerated all interval lines. Tests included each
+intersection between unequal slopes, a point between each successive
+pair of intersection prices and points in the exterior cells.
+Additional sampled tests used monotone, constant, rational and
+near-degenerate inputs. In total 909,840 query results, including
+endpoints, agreed. During construction, 1,308,700 augmented positions
+were checked against their explicit keys. These are finite checks;
+Python objects and arbitrary-precision arithmetic are not measurements
+of word-RAM space or time.
+
+\paragraph*{Native arbitrary-range comparison.}
+We timed the packed C++ index against tight explicit catalogs using
+the same local construction, and an independent Jo--K\"oppl-style index.
+The latter uses two threshold trees for anchored queries, explicit
+unrestricted catalogs and the summary joins of~\cite[Theorem~7]{extended}.
+One builder uses the same linear local envelopes as the packed
+index; the other constructs Sakai's split forests and enumerates
+deletion vertices, retaining signed, nonempty representatives.
+This is not a literal replay of the published endpoint
+dynamic program~\cite[Theorem~8]{swat}. All timed methods implement
+the same ties, with common padding and a common leaf cutoff.
+Positive, zero and signed-offset workloads are measured separately.
+
+At \(n=2^{20}\), packing used \(3.51\)--\(7.18\) times less retained
+storage than the two JK variants on four families with dense catalogs,
+but not on flat or random arrays. On the strictly positive mixed-range
+workload of 32,768 queries at that size, packed build plus query time
+was lower in all 30 pairs against the Sakai-built variant. Median query
+time alone was higher on five of six families. Replacing the local
+builder with the shared linear one reverses the combined-time result
+on those positive workloads by paired median. Thus the practical
+answer depends on the builder, density, range geometry, and query
+count, not just \(n\). On notched arrays with \(n=2^{14}\), packed and
+Sakai-built total times were 17.19 and 25.20 ms at 1,024 queries, but
+80.86 and 49.83 ms at 32,768. The raw trials, retained bytes and peak RSS
+measurements, scan and exact differential controls, and paired
+break-even intervals are in
+\href{https://github.com/mingulov/math/blob/offset-segments-v1/research/offset-segments/bench/CROSSOVER.md}%
+{\texttt{bench/CROSSOVER.md}} and its data.
+
+\paragraph*{Optional guarded hybrid.}
+We also tested an opt-in implementation that chooses a sparse
+explicit index only after a word cap and an aggregate query bound
+pass. It computes a prefix, suffix and arbitrary-window maximum over
+canonical covers, using the local bisection ceilings as weights.
+On rejection the tentative arena is released before packed construction.
+The proof of these recurrences is in the artifact, along with separate
+charges for linear setup. Short windows bypass the cascade, a sole
+canonical block uses a single catalog, and optional root samples
+narrow the initial search. These changes do not enlarge the
+word-RAM asymptotic bounds; they do not verify the C++.
+At \(n=2^{20}\), the gate admitted the flat input and used
+10.25 MiB instead of the original packed 22.41 MiB. It also chose
+explicit for random input, retaining 17.14 rather than 32.54 MiB and
+reducing the mixed median query time from 18.77 to 3.40 microseconds.
+On notched it kept packing: the root-sample control added 0.94 MiB and reduced
+the mixed median query time from 20.93 to 13.86 microseconds
+relative to the packed shortcut control. These are paired
+single-host experiments, with workloads and limits in
+\href{https://github.com/mingulov/math/blob/offset-segments-v1/research/offset-segments/range/HYBRID.md}%
+{\texttt{range/HYBRID.md}}, not a speed bound or a universal
+crossover.
+The native default and main theorem do not depend on this experiment.
+
+\paragraph*{Whole-array KOI application.}
+This task~\cite{koiproblem} does not vary the interval. It uses an additive integer shift \(X=-\alpha\), with
+\(n,q\le10^6\) and \(|x_i|,|X|\le10^9\). The C++ implementation
+compares densities by signed 128-bit products. A Python variant
+retains only integer positivity thresholds. A block with sum \(s\)
+and length \(k\) is positive iff \(X>\lfloor-s/k\rfloor\).
+Two adjacent blocks \(A,B\) can be merged when the first threshold
+is at most the second. For any proposed suffix \(BC\), if \(B\) is
+positive then so is \(A\), hence \(ABC\) is better; otherwise \(C\)
+is no worse, or \(BC\) was not positive if \(C\) is empty. This
+eliminates the intermediate start for all future endpoints, preserving
+existence of a positive suffix. Once thresholds decrease strictly,
+a positive suffix exists exactly when the last block is positive.
+This argument applies to integer shifts only.
+
+Both solvers and a separate C++ implementation of the KOI editorial
+matched the \href{https://assets.koi.or.kr/koi/2025/2/tests/seqquery.zip}{official
+answer files} byte for byte on all 154 cases (132,005,433 queries).
+Both C++ programs also passed these cases with address and undefined
+behavior sanitizers. On the 12 cases with \(n=q=10^6\), five runs
+per program gave paired median speed ratios (editorial time divided
+by linear C++ time) from \(1.15\) to \(1.88\). For example, on case 123
+the medians were 211, 253 and 2164 ms for linear C++, editorial C++
+and Python, respectively. These are end-to-end wall times including
+file I/O on one pinned logical CPU of an AMD EPYC 9V45 cloud host,
+GCC 14.2 at \texttt{-O2} and CPython 3.12.16. Process order rotated;
+decompression and checking were untimed. No online submission was made.
+These measurements concern the fixed block only, not the Jo--K\"oppl range comparison.
+
+\paragraph*{Use of generative AI.}
+OpenAI's GPT-6.3 Astra model (API identifier \texttt{gpt-6.3-astra}),
+used through ChatGPT agents in December 2026, contributed substantially
+to the research, not only to editing. Their roles included exploring formulations,
+proposing and revising the path and compression arguments, searching
+for prior results, checking reductions against source texts, writing
+and extending Lean proofs, implementing the solvers and packed model,
+designing tests, running comparisons, preparing reproducibility files
+and drafting the manuscript. Bibliographic fields were imported from
+publisher and registration records; the two KOI entries were
+transcribed from the official documents. Formal replay and differential
+checks do not establish priority, verify this entire manuscript or
+substitute for human judgment. This preprint has not undergone
+formal peer review; the author takes full responsibility for the
+final text and claims. This working revision also uses automated
+assistance to integrate later research notes and prepare the proofs
+for author review.

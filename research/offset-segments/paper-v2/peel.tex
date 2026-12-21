@@ -1,0 +1,166 @@
+\section{A single tree for all windows}\label{sec:peel}
+We first allow item \(i\) to have duration \(d_i>0\) and mass \(y_i\).
+Let \(X_i\) and \(Y_i\) denote the cumulative durations and masses
+before item \(i\). In the ordinary problem \(X_i=i\) and \(Y_i\) is
+the raw prefix sum denoted by \(F_i\) earlier. From here on \(F_i\)
+denotes the \emph{adjusted} height. We use durations to break ties
+in the weighted case. The tree in this section is independent of
+the Cartesian tree of Section~\ref{sec:block}.
+
+\begin{lemma}[Candidate tree]\label{lem:peel}
+An ordered full binary tree on the items can be built in deterministic
+linear time and space. After at most four directional extrema, a query
+needs at most one more search, for the best tree node contained in a
+specified subwindow.
+\end{lemma}
+
+\subsection{Two extrema make a drawdown}
+
+Use prefix vertices \(0,\ldots,n\), strictly increasing cumulative durations \(X_i\), cumulative masses \(Y_i\). At price \(\alpha\), put \(F_i=Y_i-\alpha X_i\). The nonempty interval \([a,b)\) consists of items \(a,\ldots,b-1\) and has score \(F_b-F_a\). Maximize score, then minimize duration, then take the earliest start. A positive canonical winner has \[F_a<F_i<F_b\qquad (a<i<b),\] since otherwise one can improve or shorten by trimming. A nonpositive winner is a singleton: all items individually score at most zero and durations are positive.
+
+For a query on \([l,r)\) use inclusive vertex extrema: the earliest maximum \(e\) and latest minimum \(s\) over \(l,\ldots,r\). If \(s<e\), return \([s,e)\): the extrema give the largest possible difference and these choices give the shortest such interval. Otherwise \(e<s\), even when all values are identical. Split into \[[l,e),\qquad [e,s),\qquad [s,r).\] An interval strictly straddling \(e\) can be improved or shortened by ending at \(e\). One straddling \(s\) by starting at \(s\). In the left part every winner ends at \(e\) because the maximum is earliest. In the right every winner starts at \(s\) because the minimum is latest. Omit empty parts. These two answers require at most two more extrema, excluding the fixed endpoint and using the appropriate tie. Only the central drawdown remains: \[ F_e\ \ge\ F_i\ \ge\ F_s\qquad(e\le i\le s). \] This condition does not say the sequence is monotone. In particular the central answer need not be a singleton.
+
+\subsection{A tree independent of the later questions}
+
+At every recursive block \(J=[a,b)\) of at least two items take \[
+\lambda_J=\min_{a<t<b}\left\{\frac{Y_t-Y_a}{X_t-X_a},\ 
+                                      \frac{Y_b-Y_t}{X_b-X_t}\right\}.
+\] Choose any attaining cut \(t\) and side. Split at \(t\) into both nonempty children. We call the attaining side the peeled side. The other is preferred. A leaf's pivot is its own item. An internal pivot is the preferred child's pivot. Recurse on both children. The tree can be arbitrarily unbalanced.
+
+At price \(\lambda_J\) every vertex of \(J\) lies vertically between \(F_a\) and \(F_b\), since all proper prefixes and suffixes have nonnegative score. Below that price all those inequalities are strict in the interior. In particular \(J\) has positive score. For a prefix peel \(F_t=F_a\) at the critical price. Consequently:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At \(\alpha\ge\lambda_J\), no strictly internally positive interval in \(J\) straddles \(t\): \(F_i\ge F_t\) for \(a\le i<t\).
+\item
+  At \(\alpha<\lambda_J\), \(F_t<F_i\) for every \(t<i\le b\).
+\item
+  The preferred child's threshold, if it is not a leaf, is at least \(\lambda_J\) (at the critical price all its own proper ends are nonnegative). At every \(\alpha\ge\lambda_J\) it beats \(J\) in canonical order, since the peeled score is nonpositive.
+\end{enumerate}
+
+For a suffix peel the first inequality becomes \(F_i\le F_t\) for \(t<i\le b\), the second \(F_t>F_i\) for \(a\le i<t\), and (3) is unchanged. These statements use the prefix values at the indicated price. No assertion that \emph{all} child thresholds are increasing is made.
+
+\subsection{The tree contains every shielded interval}
+
+At a fixed price call a positive \([x,y)\) shielded if it has the strict interior inequalities above and there exist \(u<x<y<v\) such that \[
+F_u\ge F_y,\quad F_i\ge F_x\ (u\le i\le x),\qquad
+F_v\le F_x,\quad F_i\le F_y\ (y\le i\le v).
+\] These exterior guards need not be extrema of the whole input. A positive winner of a drawdown \([e,s)\) is shielded by \(e,s\): it cannot touch either endpoint, and optimality forbids extending it for a larger score. The same applies to a positive canonical winner in any window with neither endpoint given by that window's suffix start or prefix end (use the nonempty directional extrema). Indeed an earlier maximizing prefix vertex then lies before its start, and a later minimizing suffix vertex after its end, by optimality and strict interior positivity.
+
+\paragraph*{No crossing.}
+A shielded interval at price \(\alpha\) cannot be crossed by a strictly internally positive interval \([c,d)\) at any price \(\beta\ge\alpha\). If \(x<c<y<d\) and \(d\le v\), then at \(\alpha\) we have \(F_d\le F_y\), a relation only strengthened as price rises. If \(d>v\) then \(F_v\le F_x<F_c\) and this too persists, contradicting strict interior positivity at \(v\). When \(c<x<d<y\), if \(c\ge u\) then \(F_c\ge F_x\), else \(F_u\ge F_y>F_d\). Again the earlier vertex only improves relative to the later one. Thus all shielded intervals across all queries and prices are laminar, not merely noncrossing at one price.
+
+\paragraph*{Completeness proof.}
+Suppose a shielded \(I=[x,y)\) is properly contained in a recursive node \(J=[a,b)\) at price \(\alpha\). If \(\alpha\ge\lambda_J\), (1) prevents a strict straddle of the split. If \(\alpha<\lambda_J\), every interior vertex of \(J\) is strictly between its endpoints. In this case \(I\) cannot share the right endpoint \(b\): the left guard \(u\) would have to be strictly before \(a\) as \(F_u\ge F_b\), but \(F_a<F_x\) contradicts its intervening inequalities. Sharing the left endpoint is symmetric. Hence \(a<x<y<b\). By (2) the preferred child is itself strictly internally positive at this price. If \(I\) straddled the split it would cross that child, impossible by the no-crossing argument. In all cases \(I\) lies in one child. By descent, \(I\) itself is a node. This proof never discards the original guards when they lie outside the current recursive block.
+
+\subsection{Geometry and the four records}
+
+A path here is a list of retained original indices in increasing order. Most paths below are two consecutive runs of original indices separated by an artificial edge. Coordinates are never re-centered across omitted points. Between the current endpoints \(a,b\), with at least one other retained index, choose the least of \[
+ \operatorname{slope}(a,t)\quad(\text{type L}),\qquad
+ \operatorname{slope}(t,b)\quad(\text{type R})
+\] over retained \(a<t<b\). Any minimizer is legal. Write \(\lambda\) for its value. At every retained vertex the path lies in the strip \[
+ D(x)=Y_a+\lambda(x-X_a)\ \le y\le\
+ U(x)=Y_b+\lambda(x-X_b).
+\] Conversely, any proposed attaining cut on a retained sublist is legal on the complete list iff all additional vertices lie in this strip. Equality is not a failure.
+
+When a particular gap separates the left and right runs, a spine follows the child containing that gap: for a cut in the left run, replace \(a\) by \(t\). In the right run replace \(b\) by \(t\). This rule is independent of type L or R. A trace is a linked list of records \((a,b,\lambda,t,\mathrm{type})\), with its two new endpoints, length, and up to four pointers:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Last L.
+\item
+  Last R.
+\item
+  Last L with cut in the right run.
+\item
+  Last R with cut in the left run.
+\end{enumerate}
+
+We call the retained runs the two slabs. For each omitted point between the slabs, to check all upper bounds it suffices to check the \(U\) lines from 1, 2 and 4. For all lower bounds use the \(D\) lines from 1, 2 and 3. These records can be accumulated during the spine pass.
+
+For the upper bounds, at the step saved in record 4 the upper supporting line passes through a vertex in each slab. Both are retained at every earlier step, so both obey every earlier upper inequality. By linear interpolation its line is below every earlier upper line throughout the middle. Ignore everything before and including this last such crossing, or start at the beginning if it does not exist.
+
+In the remaining suffix of the initial segment, every R step has its cut in the right slab. Consequently the left endpoint can change only at an L step with cut in the left slab. At any L step of slope \(\lambda\) all remaining points have \(Y_i-\lambda X_i\) at least its value at the left endpoint. If the left endpoint changes it moves to an exact tie. Therefore successive L slopes in this suffix are nondecreasing: until the next L step only points from the right can be discarded. Every R step in this suffix keeps the preferred child, so the very next proposed slope is no smaller (both new endpoints were the two extrema at the cut price).
+
+If a later slope is at least an earlier slope, its upper line dominates the earlier upper bound throughout the middle. Its right endpoint is retained under the earlier bound, and we extrapolate leftwards with no smaller slope. Thus the last L step in this suffix covers all earlier L steps there and each run of R steps followed by an L step. Any final run of R steps is covered by its last one. Using global records 1 and 2 even if a given type is absent in this suffix only adds redundant genuine tests. The lower argument is symmetric (reverse both axes). This proves the four-record lemma.
+
+Concatenating two consecutive traces using the same left/right classification costs constant time, including their summaries: append by tail pointer and keep the later non-null pointer in each position. The earlier trace is consumed. No record is copied per enclosing call.
+
+\subsection{A size-sensitive primitive with linear total preprocessing}
+
+On the original array build, in \(O(n)\) time and words, a structure returning extremes of \(Y_i-\lambda X_i\) on any consecutive run of \(m\) vertices in \(O(\log^3(m+2))\) time. Within that same bound it minimizes the slope from an external left endpoint or into an external right endpoint, each strictly outside the run in abscissa. A union of two such runs costs the same up to constants, regardless of their physical separation. Here is a construction to make the size dependence and total build explicit.
+
+Use the complete binary index tree with padding. Each full canonical interval with \(d\) entries has its lower and upper hulls represented as subsets of leaves in its index subtree. Store subtree counts for rank selection, sharing unchanged subtrees. Selecting one hull vertex by ordinal costs \(O(\log(d+2))\). For strict orientation break ties in construction by replacing \(Y\) by \(Y+\delta X^2\), with formal positive infinitesimal \(\delta\). All tests use a constant number of ordinary exact operations. No three distinct abscissae remain collinear. Hulls retained in this way still expose all needed unperturbed extreme values and tangent slopes: strict original convex corners survive and collinear subdivisions are harmless.
+
+At a merge of two adjacent lower chains fix \(z\) strictly inside the horizontal gap. The functions \[
+ f(s)=\min_{i\text{ left}}\{Y_i+s(z-X_i)\},\qquad
+ g(s)=\min_{i\text{ right}}\{Y_i+s(z-X_i)\}
+\] are strictly increasing and strictly decreasing respectively. Their equality is the bridge slope. For any trial \(s\), binary search on the child edges using selection evaluates the two functions in \(O(\log^2(d+2))\). Binary search on each child's ordered edge slopes for their positions relative to that equality locates both bridge contacts in \(O(\log^3(d+2))\) time. In the perturbed construction the bridge slope cannot equal any child hull edge slope: that would give a third collinear support. Clip a prefix of the left hull and a suffix of the right by persistent path copying, then join at the new root. This adds \(O(\log(d+2))\) nodes. Use reflected ordinates for upper chains. The sum over heights is linear by \(\sum_{h\ge0}(1+h)^3/2^h<\infty\). Padding may be handled by copying a single existing child under a root of the next height.
+
+An arbitrary run decomposes into at most two canonical intervals per height in \(O(\log(m+2))\) steps, ascending from both ends only until they meet. A usual half-open segment-tree loop removes an unmatched left or right canonical block and moves the remaining endpoints to parents. It is not necessary to walk up to the global root on a short run crossing a large dyadic boundary. Each block fits the run. Extreme queries binary search its hull edges. Slopes from an exterior left point to the lower hull decrease then increase: the slope to the next vertex is a weighted average of the current slope and the next edge slope, and edge slopes are nondecreasing. The first rise cannot be followed by a fall. Choose an endpoint of a minimum plateau by the same binary search. Reverse both axes for the right endpoint. Selection and search on each block give the claimed bound. No arbitrary-real floor is used.
+
+\subsection{Sizes and the two routines}
+
+Let \(B_0=4\), \(B_{j+1}=B_j^2\), \(K_j=\lfloor B_j^{1/4}\rfloor\), so \(K_0=1\), \(K_1=2\), and subsequent quotas square. These are integer counters. Tables of powers up to the largest necessary scale suffice. Names below distinguish the proposal on two exposed slabs from its validation on the caller's retained path.
+
+Try\((j,A)\) takes a path with current endpoints \(a,b\). Its exposed slabs are the actual original runs \[
+ S=[a,a+2B_j]\ \cup\ [b-2B_j,b].
+\] They are disjoint and contained in \(A\). A top-level \(A\) is contiguous with \(8B_j\le b-a<8B_{j+1}\). An inner \(A\) has two runs with a designated gap, the first slab wholly in the first run and the last wholly in the last. The omitted set \(A\setminus S\) has at most two runs, each of \(O(B_j^2)\) vertices in both cases. The artificial gap between runs in an inner call may be arbitrarily wide.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compute Probe\((j,a,b)\), which is an exact proposed trace on \(S\) through its artificial gap.
+\item
+  Test its entire summary on \(A\setminus S\) by the at most six extreme inequalities from the four records using the run index. If it passes, return the trace as is. The choices are legal on \(A\), and for a caller with its own gap the left/right classification of every returned cut is unchanged. In particular the same four summary pointers work.
+\item
+  Otherwise scan the proposed records from the start, testing each against \(A\setminus S\) until the first strict failure. Keep exactly the earlier records. At that step the true slope is strictly smaller and is attained in \(A\setminus S\), so evaluate the two exterior slope minima there and append one correct record, then stop. For an inner call classify its cut using the caller's gap, and rebuild the summary on this scan. The discarded suffix is not processed further. At top level there is no caller gap. Return the corrected split marked as such and recurse on both children of it.
+\end{enumerate}
+
+Probe\((j,a,b)\) operates only on \(S\). Write \(L=a+2B_j\), \(R=b-2B_j\). Start at endpoints \(p=a,q=b\). Until \(p-a\ge B_j\), \(b-q\ge B_j\), or the recorded count is at least \(K_j\), do the following:
+
+\begin{itemize}
+\tightlist
+\item
+  At \(j=0\) compute one exact split of the constant-size two-run path directly and follow the gap.
+\item
+  Otherwise call Try\((j-1,[p,L]\cup[R,q])\) with designated gap \((L,R)\). Append its whole trace, follow the gap, and update \(p,q\) to the trace's resulting endpoints. This takes constant time outside the call. In particular there is no nested visit to each record of a successful subbatch.
+\end{itemize}
+
+Return the accumulated trace. Every inner call starts with both wings longer than \(B_j\) in items, and \(2B_{j-1}\le B_j/2\). Its exposed slabs therefore fit, and the assumptions of Try hold. If the last corrected split lands on \(L\) or \(R\) the loop stops. The artificial edge itself is not processed.
+
+\paragraph*{Top driver.}
+For any real interval \([a,b)\) with at least \(32\) items use Try at the largest \(j\) with \(8B_j\le b-a\). Materialize the returned spine records exactly once. For each uncorrected record set aside the subtree on the slab side and continue through the gap. At a corrected final record set aside both children. If there is no correction set aside the remaining path after the trace, now reinstating the omitted middle. Process all these real intervals in the same way. For fewer than 32 items use direct splits. All slots can be filled by an explicit stack, including a final traversal for the preferred pivots.
+
+\subsection{Legality and quantitative invariants}
+
+Inductively a Probe is an exact sequence on its two slabs: its inner calls return valid splits on the current two runs, with the parent gap determining the continuation. During a Try all the omitted vertices remain between the endpoints of every proposal. Hence the strip tests, including the first strict failure rule, establish exactly the claimed legality on \(A\). This argument does not require unrelated choices to have the same tie-breaking policy.
+
+Every Probe and Try at scale \(j\) returns between one and \(2K_j\) records. The last subbatch may overshoot the quota by at most \(2K_{j-1}-1\le K_j\). The bound clearly holds at the base. More importantly, before any record of a Probe each cumulative endpoint advance is at most \(3B_j/2\). In a subbatch both initial advances were less than \(B_j\). All uncorrected subbatch records together use at most \(2B_{j-1}\le B_j/2\) additional positions on either side. A corrected subbatch record may move much farther, but is its last record, and a subsequent subbatch starts only if both cumulative advances are again less than \(B_j\). At the base the prior advance is zero.
+
+It follows that a failed Try's corrected split has both child sizes greater than \(B_j/2\), measured in true original index differences: its cut is strictly beyond the exposed slab on each side, even after the preceding advances. If this split survives outer validation, the original endpoints are unchanged, so both actual children retain this size guarantee. For every successful Try the returned records either number at least \(K_j\) or have total endpoint motion at least \(B_j\) on one side. The discarded sides of its records have sizes at most \(2B_j\) each. They are the smaller children when these records reach the real tree: for a top batch the other child contains the central gap of physical width at least \(4B_j\). An inner surviving batch has the same classification and lies inside its top-level slabs.
+
+\subsection{Why there is no iterated logarithm}
+
+A failed Try may lose a complete simulation. Bound the gross work of one Try at scale \(j\) (including all nested work, successful or not) by \(W_j\). There are at most \(K_j\) subbatches, since each adds a record. Even trial-by-trial validation in a failed call costs \(O(K_j\log^3(B_j+2))\). Thus \[
+ W_j\le K_j W_{j-1}+O(K_j\log^3(B_j+2)),\qquad W_0=O(1).
+\] Inductively \(W_j=O(B_j^{2/3})\): the first term has exponent at most \(1/4+1/3=7/12<2/3\), and the second is also lower order. This gross bound alone would be much too slow for short successful batches.
+
+For the actual accounting traverse the call forest starting at every top-level Try. At a failed Try charge its gross work and do not enter its descendants. At a successful Try charge only \(O(\log^3(B_j+2))\) for local work and enter its subcalls. Charge the constant-time caller loop, concatenation and post-call updates for each subbatch to the incoming edge of its accounted child call. Below a failed ancestor they are already included in the gross work. This is one additive constant per accounted call, not a constant number of subbatches per successful parent. Every record returned by an accounted call reaches the final tree: all its enclosing validations succeeded. At fixed \(j\) these returned lists are disjoint in real split records, as the scale strictly decreases on descent.
+
+\begin{itemize}
+\tightlist
+\item
+  A failure is charged to its corrected real split with smaller child \(>B_j/2\). There are \(O(n/B_j)\) such splits in a binary tree on \(n\) leaves. For example, cutting any node with both children at least \(h\) reduces the frontier potential \(\sum\max(0,\lfloor m/h\rfloor-1)\) by at least one, and other cuts do not increase it. Thus all failures cost \(O(n/B_j^{1/3})\) at this scale.
+\item
+  There are at most \(n/K_j\) successful calls meeting the count quota. To count the others charge the at least \(B_j\) total discarded items in each list. In the entire tree the sum of smaller-child sizes restricted to sizes at most \(2B_j\) is \(O(n\log(B_j+2))\): charge each leaf in such a smaller child, whose containing smaller-child size at least halves on any subsequent such charge below it. Hence the other successful calls number \(O(n\log(B_j+2)/B_j)\).
+\end{itemize}
+
+The series over the doubly exponential \(B_j\) of \[
+ B_j^{-1/3}+\log^3(B_j+2)\left(K_j^{-1}+\log(B_j+2)/B_j\right)
+\] converges. The geometry preprocessing, real-tree output traversal, small base cases and final pivot pass add only \(O(n)\). The top-level scale can be looked up in a linear array indexed by item count. All allocation, including temporary records in discarded trials, is covered by the linear work bound. This proves the linear bound for the tree.
